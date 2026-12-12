@@ -27,6 +27,7 @@ for (const file of files) {
     const url = new URL(value.replaceAll('&amp;', '&'), base);
     if (url.origin !== base.origin) continue;
     const path = decodeURIComponent(url.pathname).slice(1);
+    assert(!path.startsWith('post/'), file + ' still points to an old URL: ' + value);
     const target = attribute === 'href' && !files.has(path) ? posix.join(path, 'index.html') : path;
     assert(files.has(target), file + ' links to missing ' + value);
     links.add(target);
@@ -39,7 +40,8 @@ function page(route) {
   assert(pages.has(file), 'Missing out/' + file);
   return pages.get(file);
 }
-for (const route of ['about', 'post']) page(route);
+page('about');
+assert(page('post').links.has('index.html'), 'The old Posts landing page should lead home');
 for (const file of readdirSync('content')) {
   if (/^[a-z0-9][a-z0-9-]*\.md$/.test(file) && file !== 'bio.md') page(file.slice(0, -3));
 }
@@ -49,19 +51,22 @@ assert.deepEqual(captures(home, /<time\b[^>]* datetime="([^"]+)"/gi), dates, 'Ho
 assert.deepEqual(captures(page('news').html, /<li\b[^>]*>\s*(?:<p>\s*)?<strong\b[^>]*>([^<]+)</g), dates, 'News archive differs from news.md');
 
 let snapshots = 0;
-for (const [folder, route] of [['notes', 'post/note'], ['gallery', 'post/gallery']]) {
+for (const [folder, route] of [['notes', 'note'], ['gallery', 'gallery']]) {
   const index = page(route);
+  assert(page('').links.has(route + '/index.html'), 'Homepage omits ' + route);
+  assert(page('post/' + route).links.has(route + '/index.html'), 'Invalid legacy link for ' + route);
   for (const name of readdirSync('content/' + folder)) {
     if (name.startsWith('_') || !name.endsWith('.md')) continue;
     const slug = route + '/' + name.slice(0, -3);
-    const post = page(slug);
+    const detail = page(slug);
     assert(index.links.has(slug + '/index.html'), route + ' omits ' + name);
+    assert(detail.links.has(route + '/index.html'), slug + ' omits the link back to ' + route);
     if (folder !== 'gallery') continue;
     const dir = 'public/' + slug;
     const images = existsSync(dir) ? readdirSync(dir).filter(f => /^[^.].*\.(jpe?g|png|webp|avif|gif)$/i.test(f)) : [];
     for (const image of images) {
       const webp = image.replace(/\.(jpe?g|png)$/i, '.webp');
-      assert(post.links.has(slug + '/' + (images.includes(webp) ? webp : image)), slug + ' omits ' + image);
+      assert(detail.links.has(slug + '/' + (images.includes(webp) ? webp : image)), slug + ' omits ' + image);
     }
     const { cover, highlight } = frontmatter('content/gallery/' + name);
     snapshots += Number(Boolean(cover || images.length)) + Number(Boolean(highlight));

@@ -3,7 +3,7 @@ import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import News from '@/components/home/News';
 import SelectedPublications from '@/components/home/SelectedPublications';
-import { getHomeSnapshots } from '@/lib/postContent';
+import { getHomeSnapshots } from '@/lib/collections';
 import { publications, readBios, readMarkdown } from '@/lib/content';
 import { newsItems } from '@/lib/news';
 import { Localized } from '@/lib/preferences';

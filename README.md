@@ -13,7 +13,8 @@
 | 中文首页和动态 | [content_zh](content_zh/) |
 | 论文及首页精选 | [content/publications.bib](content/publications.bib) |
 | 教学、获奖、服务和简历 | [teaching.md](content/teaching.md)、[awards.md](content/awards.md)、[services.md](content/services.md)、[cv.md](content/cv.md) |
-| 笔记、相册 | [content/notes](content/notes/) 和 [content/gallery](content/gallery/) |
+| [笔记](https://jkwzs.cn/note/) | [content/notes](content/notes/) 里的 Markdown，插图放在 [public/note](public/note/) |
+| [相册](https://jkwzs.cn/gallery/) | [content/gallery](content/gallery/) 里的 Markdown，照片放在 [public/gallery](public/gallery/) |
 
 正文直接使用 Markdown。文件顶部两行 `+++` 之间放标题等信息。开始写新页面可以参考[示例](content/README.md#新增页面)。
 
@@ -42,6 +43,6 @@ npm start
 - [首页](src/app/page.tsx) 按顺序组合个人资料、简介、动态和精选论文。调整顺序时直接移动对应组件。
 - [首页组件](src/components/home/) 负责各区域的外观与交互。终端在 `News.tsx` 和 `News.module.css`，个人资料在 `Profile.tsx` 和 `home.css`。
 - [全站样式](src/app/globals.css) 管理颜色、字体和布局宽度。[导航与页脚](src/components/layout/) 管理跨页面元素。
-- [内容读取](src/lib/content.ts) 和 [笔记与照片](src/lib/postContent.ts) 只在服务端运行。[偏好](src/lib/preferences.tsx) 管理主题和语言，[界面文案](src/lib/i18n/messages.ts) 提供中英文字段。
+- [内容读取](src/lib/content.ts) 和 [笔记与照片](src/lib/collections.ts) 只在服务端运行。[偏好](src/lib/preferences.tsx) 管理主题和语言，[界面文案](src/lib/i18n/messages.ts) 提供中英文字段。
 
 原始代码的版权声明保留在 [MIT 许可证](LICENSE)。字体许可证见 [public/fonts](public/fonts/)。

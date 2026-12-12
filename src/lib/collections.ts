@@ -2,18 +2,18 @@ import fs from 'fs';
 import path from 'path';
 import { readMarkdown } from './content';
 
-interface Post {
+interface Entry {
   slug: string;
   title: string;
   date?: string;
 }
 
-export interface NotePost extends Post {
+export interface Note extends Entry {
   summary?: string;
   content: string;
 }
 
-export interface GalleryAlbum extends Post {
+export interface GalleryAlbum extends Entry {
   description?: string;
   content?: string;
   cover?: string;
@@ -21,15 +21,14 @@ export interface GalleryAlbum extends Post {
   images: string[];
 }
 
-type Folder = 'notes' | 'gallery';
-const ASSETS = path.join(process.cwd(), 'public', 'post');
+const ASSETS = path.join(process.cwd(), 'public');
 const GALLERY_ASSETS_DIR = path.join(ASSETS, 'gallery');
 
 function text(value: unknown): string | undefined {
   return typeof value === 'string' ? value.trim() || undefined : undefined;
 }
 
-function readPosts(folder: Folder) {
+function readEntries(folder: 'notes' | 'gallery') {
   const directory = path.join(process.cwd(), 'content', folder);
   if (!fs.existsSync(directory)) return [];
 
@@ -43,17 +42,17 @@ function readPosts(folder: Folder) {
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 }
 
-export function getNotes(): NotePost[] {
-  return readPosts('notes').map(({ data, ...post }) => ({ ...post, summary: text(data.summary) }));
+export function getNotes(): Note[] {
+  return readEntries('notes').map(({ data, ...note }) => ({ ...note, summary: text(data.summary) }));
 }
 
-export function getNote(slug: string): NotePost | null {
+export function getNote(slug: string): Note | null {
   return getNotes().find(note => note.slug === slug) ?? null;
 }
 
-// Resolve relative Markdown references against the post's public directory.
+// Resolve relative Markdown references against the entry's public directory.
 // A converted WebP may coexist with its original. Keep URL queries and fragments intact.
-function assetPath(folder: Folder, slug: string, filename: string): string {
+function assetPath(folder: 'note' | 'gallery', slug: string, filename: string): string {
   if (/^(?:[/?#]|https?:\/\/|data:|blob:)/i.test(filename)) return filename;
 
   const [file] = filename.split(/[?#]/, 1);
@@ -63,11 +62,11 @@ function assetPath(folder: Folder, slug: string, filename: string): string {
 
   const webp = relative.replace(/\.(?:jpe?g|png|pdf)$/i, '.webp');
   const useWebp = webp !== relative && fs.existsSync(path.join(ASSETS, folder, slug, webp));
-  return `/post/${folder}/${slug}/${useWebp ? webp : relative}${suffix}`;
+  return `/${folder}/${slug}/${useWebp ? webp : relative}${suffix}`;
 }
 
 export function getNoteAssetPath(slug: string, filename: string): string {
-  return assetPath('notes', slug, filename);
+  return assetPath('note', slug, filename);
 }
 
 export function getGalleryAssetPath(slug: string, filename: string): string {
@@ -86,7 +85,7 @@ function getAlbumImages(slug: string): string[] {
 }
 
 export function getGalleryAlbums(): GalleryAlbum[] {
-  return readPosts('gallery').map(({ slug, title, date, data, content }) => {
+  return readEntries('gallery').map(({ slug, title, date, data, content }) => {
     const images = getAlbumImages(slug);
     const cover = text(data.cover);
     const highlight = text(data.highlight);
@@ -109,7 +108,7 @@ export function getGalleryAlbum(slug: string): GalleryAlbum | null {
 export async function getHomeSnapshots() {
   const photos = getGalleryAlbums()
     .flatMap(({ slug, title, cover, highlight }) =>
-      [cover, highlight].flatMap(src => src ? [{ src, title, href: '/post/gallery/' + slug }] : [])
+      [cover, highlight].flatMap(src => src ? [{ src, title, href: '/gallery/' + slug }] : [])
     )
     .slice(0, 3);
 

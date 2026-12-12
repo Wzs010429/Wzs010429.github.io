@@ -32,7 +32,7 @@
 
 ## 新增页面
 
-在 `content/` 下增加一个 Markdown 文件，例如 `reading.md`，就能生成 `/reading/`。文件名使用小写英文字母、数字和连字符，避开已有路由及专用名称 `bio`、`about`、`news`、`publications` 和 `post`。
+在 `content/` 下增加一个 Markdown 文件，例如 `reading.md`，就能生成 `/reading/`。文件名使用小写英文字母、数字和连字符，避开已有路由及专用名称 `bio`、`about`、`news`、`publications`、`note`、`gallery` 和旧链接保留名 `post`。
 
 ```md
 +++
@@ -51,7 +51,7 @@ nav_zh = "阅读"
 
 ## 笔记与相册
 
-- 复制 [笔记模板](notes/_template.md) 为 `notes/my-note.md`，网址为 `/post/note/my-note/`。可使用表格、代码块和数学公式。图片放在 `public/post/notes/my-note/`，用 `![图注](figure.webp)` 引用。旧笔记的 `---` 简单键值格式仍受支持。
-- 复制 [相册模板](gallery/_template.md) 为 `gallery/my-album.md`，照片放在 `public/post/gallery/my-album/`。照片按文件名排序。用 `cover` 选封面，按需加 `highlight` 选第二张照片。首页按相册日期顺序取前三张缩略图。
+- 复制 [笔记模板](notes/_template.md) 为 `notes/my-note.md`，网址为 `/note/my-note/`。可使用表格、代码块和数学公式。图片放在 `public/note/my-note/`，用 `![图注](figure.webp)` 引用。旧笔记的 `---` 简单键值格式仍受支持。
+- 复制 [相册模板](gallery/_template.md) 为 `gallery/my-album.md`，照片放在 `public/gallery/my-album/`。照片按文件名排序。用 `cover` 选封面，按需加 `highlight` 选第二张照片。首页按相册日期顺序取前三张缩略图。
 - 笔记和相册文件以 `_` 开头时不会生成页面。文件名和图片名需注意大小写。
 - 构建时自动为笔记和相册里的 JPG、JPEG、PNG 生成 WebP，也可以执行 `npm run assets:convert`。默认保留原图，WebP 与原图只展示一次。PDF 首页转码需本机的 Sharp 支持 PDF。相册还支持 GIF 和 AVIF。

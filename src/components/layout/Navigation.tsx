@@ -52,8 +52,8 @@ export default function Navigation({ siteTitle, pages }: NavigationProps) {
     { href: '/', en: 'Home', zh: '首页' },
     { href: '/publications', en: 'Publications', zh: '论文' },
     ...pages,
-    { href: '/post/note', en: 'Notes', zh: '笔记' },
-    { href: '/post/gallery', en: 'Gallery', zh: '相册' },
+    { href: '/note', en: 'Notes', zh: '笔记' },
+    { href: '/gallery', en: 'Gallery', zh: '相册' },
   ].map(item => ({
     href: item.href,
     title: item[locale],

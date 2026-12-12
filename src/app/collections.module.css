@@ -20,7 +20,7 @@
 .collection:hover h2, .note:hover h2 { color: var(--accent); }
 .collection p, .note p { color: var(--muted); margin-top: 7px; line-height: 1.65; font-size: 15px; }
 
-.notebook, .postcard, .previews {
+.previews {
   position: relative;
   display: grid;
   place-items: center;
@@ -31,16 +31,6 @@
   background: var(--panel);
   margin-bottom: 19px;
   color: var(--accent);
-}
-.notebook {
-  align-content: center;
-  gap: 16px;
-  background:
-    repeating-linear-gradient(transparent 0 27px, var(--dots) 27px 28px) center,
-    var(--panel);
-  padding: 16px;
-  font: 600 20px/1.4 var(--font-serif);
-  text-align: center;
 }
 .previews:not(:has(> svg)) {
   grid-template-columns: 2fr 1fr;

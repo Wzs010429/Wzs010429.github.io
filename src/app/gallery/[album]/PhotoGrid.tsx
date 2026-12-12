@@ -4,9 +4,9 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
 import { Localized, usePreferences } from '@/lib/preferences';
-import type { GalleryAlbum } from '@/lib/postContent';
+import type { GalleryAlbum } from '@/lib/collections';
 import styles from './photos.module.css';
-import post from '../../post.module.css';
+import collection from '../../collections.module.css';
 
 export default function PhotoGrid({ images, title, date }: Pick<GalleryAlbum, 'images' | 'title' | 'date'>) {
   const zh = usePreferences().locale === 'zh';
@@ -24,7 +24,7 @@ export default function PhotoGrid({ images, title, date }: Pick<GalleryAlbum, 'i
 
   return (
     <>
-      <div className={post.meta}>
+      <div className={collection.meta}>
         <span><Images size={16} aria-hidden="true" />
           <Localized en={`${count} ${count === 1 ? 'photo' : 'photos'}`} zh={`${count} 张照片`} />
         </span>

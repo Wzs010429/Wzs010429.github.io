@@ -7,6 +7,6 @@ cover = "cover-image.webp"
 
 Write any album notes here. Put photos in:
 
-`public/post/gallery/album-slug/`
+`public/gallery/album-slug/`
 
 The album slug is this Markdown filename without `.md`.

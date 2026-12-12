@@ -14,7 +14,7 @@ Markdown headings, links, lists, and emphasis are rendered on the note page.
 
 Put note images in:
 
-`public/post/notes/note-slug/`
+`public/note/note-slug/`
 
 Then reference them by filename:
 

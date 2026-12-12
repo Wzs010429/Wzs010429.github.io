@@ -4,7 +4,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const quality = Number(process.env.WEBP_QUALITY ?? 86);
-const roots = ['public/post/notes', 'public/post/gallery'];
+const roots = ['public/note', 'public/gallery'];
 
 async function convert(source) {
   const pdf = /\.pdf$/i.test(source);

@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "assets:convert": "node scripts/convert-post-assets.mjs",
+    "assets:convert": "node scripts/convert-assets.mjs",
     "prebuild": "npm run assets:convert",
     "build": "next build",
+    "postbuild": "node scripts/legacy-links.mjs",
     "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory out",
     "lint": "eslint src scripts",
     "check": "node scripts/check-site.mjs"

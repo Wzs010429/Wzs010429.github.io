@@ -4,10 +4,10 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import Markdown from '@/components/Markdown';
-import { getGalleryAlbum, getGalleryAlbums, getGalleryAssetPath } from '@/lib/postContent';
+import { getGalleryAlbum, getGalleryAlbums, getGalleryAssetPath } from '@/lib/collections';
 import { Localized } from '@/lib/preferences';
 import PhotoGrid from './PhotoGrid';
-import styles from '../../post.module.css';
+import styles from '../../collections.module.css';
 
 export function generateStaticParams() {
   return getGalleryAlbums().map(({ slug }) => ({ album: slug }));
@@ -26,10 +26,10 @@ export default async function GalleryAlbumPage({ params }: { params: Promise<{ a
 
   return (
     <PageShell
-      path={`post/gallery/${slug}`}
+      path={`gallery/${slug}`}
       title={album.title}
       description={album.description}
-      aside={<Link href="/post/gallery" className={styles.back}>
+      aside={<Link href="/gallery" className={styles.back}>
         <ArrowLeft size={16} aria-hidden="true" /><Localized en="All albums" zh="全部相册" />
       </Link>}
     >

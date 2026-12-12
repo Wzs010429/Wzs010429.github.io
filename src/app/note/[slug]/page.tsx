@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, FileText } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import Markdown from '@/components/Markdown';
-import { getNote, getNoteAssetPath, getNotes } from '@/lib/postContent';
+import { getNote, getNoteAssetPath, getNotes } from '@/lib/collections';
 import { Localized } from '@/lib/preferences';
-import styles from '../../post.module.css';
+import styles from '../../collections.module.css';
 import './syntax.css';
 
 export function generateStaticParams() {
@@ -26,10 +26,10 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
 
   return (
     <PageShell
-      path={`post/note/${slug}`}
+      path={`note/${slug}`}
       title={note.title}
       description={note.summary}
-      aside={<Link href="/post/note" className={styles.back}>
+      aside={<Link href="/note" className={styles.back}>
         <ArrowLeft size={16} aria-hidden="true" /><Localized en="All notes" zh="全部笔记" />
       </Link>}
       narrow

@@ -75,7 +75,7 @@ function Facts({ title, entries }: { title: string; entries: ProfileEntry[] }) {
 
 function Portrait({ author, albums, zh }: Pick<ProfileProps, 'author' | 'albums'> & { zh: boolean }) {
   const [index, setIndex] = useState(0);
-  const photos: Snapshot[] = [{ src: author.avatar, title: author.name, href: '/post/gallery' }, ...albums];
+  const photos: Snapshot[] = [{ src: author.avatar, title: author.name, href: '/gallery' }, ...albums];
   const photo = photos[index] || photos[0];
   const gallery = zh ? '相册' : 'Gallery';
 
@@ -93,7 +93,7 @@ function Portrait({ author, albums, zh }: Pick<ProfileProps, 'author' | 'albums'
             <Image src={item.thumb || item.src} alt="" width={50} height={50} />
           </button>
         ))}
-        <Link className="film-frame gallery-link" title={gallery} href="/post/gallery" aria-label={gallery}>
+        <Link className="film-frame gallery-link" title={gallery} href="/gallery" aria-label={gallery}>
           <Camera size={20} />
         </Link>
       </figcaption>

@@ -15,6 +15,18 @@ News format:
 - **2026-06** Your news text here.
 ```
 
+### News terminal
+
+Continue to add one Markdown bullet per event, newest first. Add a matching line in `content_zh/news.md` for Chinese. An optional comment adds the category, action and short event name used on the homepage.
+
+```md
+- **2026-07** ACM MM 2026 accepted [SDO](https://arxiv.org/abs/2608.13820). <!-- paper | accepted | ACM MM 2026 -->
+```
+
+Use `paper`, `award`, `academic`, `travel` or `service` for the category. The English and Chinese editions use the same keys. Supported actions are `accepted`, `nominated`, `won`, `passed`, `offered`, `visited`, `attended`, `graduated`, `joined`, `presented` and `volunteered`. Ordinary bullets without metadata appear under News.
+
+Inline links become buttons in the terminal and remain inline on the archive page. The News section’s `limit` in `about.toml` sets the approximate number of rows visible before scrolling. Search and filtering cover the entire file.
+
 ## CV
 
 - `cv.md`: CV page content.

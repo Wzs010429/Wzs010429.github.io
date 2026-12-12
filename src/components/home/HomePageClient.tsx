@@ -56,6 +56,21 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
     return null;
   }
 
+  // Give the terminal all three columns when it finishes the two-column homepage.
+  const onlyPage = data.pagesToShow.length === 1 && data.pagesToShow[0];
+  const last = onlyPage && onlyPage.type === 'about' && onlyPage.sections.at(-1);
+  const fullWidthNews = last && last.type === 'list' && last.id === 'news' ? last : null;
+  const renderNews = (section: SectionConfig) => (
+    <News
+      key={section.id}
+      items={section.items || []}
+      title={section.title}
+      limit={section.limit}
+      showViewAll={Boolean(section.view_all_href)}
+      viewAllHref={section.view_all_href}
+    />
+  );
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
       <AnimatePresence mode="wait">
@@ -100,16 +115,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         />
                       );
                     case 'list':
-                      return (
-                        <News
-                          key={section.id}
-                          items={section.items || []}
-                          title={section.title}
-                          limit={section.limit}
-                          showViewAll={Boolean(section.view_all_href)}
-                          viewAllHref={section.view_all_href}
-                        />
-                      );
+                      return section === fullWidthNews ? null : renderNews(section);
                     default:
                       return null;
                   }
@@ -137,6 +143,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               </section>
             ))}
           </div>
+          {fullWidthNews && (
+            <div className="min-w-0 lg:col-span-3">{renderNews(fullWidthNews)}</div>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>

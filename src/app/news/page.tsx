@@ -1,6 +1,9 @@
+import { archiveMarkdown } from '@/lib/news';
 import type { Metadata } from 'next';
 import { getMarkdownContent, getPageConfig } from '@/lib/content';
-import TextPage from '@/components/pages/TextPage';
+import { getConfig } from '@/lib/config';
+import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import DynamicPageClient, { type DynamicPageLocaleData } from '@/components/pages/DynamicPageClient';
 import type { TextPageConfig } from '@/types/page';
 
 export const metadata: Metadata = {
@@ -9,17 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default function NewsPage() {
-  const config = getPageConfig<TextPageConfig>('news-page') || {
-    type: 'text',
-    title: 'News',
-    description: 'All news updates.',
-    source: 'news.md',
-  };
-  const content = getMarkdownContent(config.source);
-
-  return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <TextPage config={config} content={content} />
-    </div>
-  );
+  const runtime = getRuntimeI18nConfig(getConfig().i18n);
+  const dataByLocale: Record<string, DynamicPageLocaleData> = {};
+  for (const locale of runtime.locales) {
+    const config = getPageConfig<TextPageConfig>('news-page', locale) || {
+      type: 'text', title: 'News', source: 'news.md',
+    };
+    dataByLocale[locale] = { type: 'text', config, content: archiveMarkdown(getMarkdownContent(config.source, locale)) };
+  }
+  return <DynamicPageClient dataByLocale={dataByLocale} defaultLocale={runtime.defaultLocale} />;
 }

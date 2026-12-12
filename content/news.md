@@ -1,19 +1,19 @@
-- **2026-08** 🎉 One papers was accepted by EMNLP 2026!
-- **2026-07** 🎉 Two papers was accepted by ACM MM 2026 (1st author and 1st co-author), thanks to all contributors!
-- **2026-05** 🎉 R-Debater (published on AAMAS 2026) has won the Best Paper Award.
-- **2026-04** 🎉 I just finished my oral presentation in provisional year review. Formally become a PhD candidate!
-- **2026-01** 🎉 One paper was accepted by Artificial Intelligence Review (2nd author), thanks to all contributors!
-- **2025-12** 🎉 Our paper presented in ACM Multimedia Aisa has won the Best Multimedia Award!
-- **2025-12** 🎉 One paper was accepted by AAMAS 2026 (co-1st author), thanks to all contributors!
-- **2025-10** 🎉 One paper was accepted by IJCNLP-AACL 2025, thanks to all contributors!
-- **2025-10** 🎉 One paper was accepted by ACM Multimedia Asia 2025 (1st author), see you in Malaysia!
-- **2025-03** 🎉 I just accepted my PhD offer and plan to start my PhD studies in April.
-- **2024-12** 📍 Visit UESTC at the invitation of Prof. Toru Takisaka, and had a small talk about LLM reasoning & model checking.
-- **2024-11** 📍 Second trip to Japan! Attending PAKW 2024 (Kyoto Conference), Osaka, Mt. Fuji, Tokyo…
-- **2024-09** 🤗 Obtain the Master's degree in Data Science from the School of Computer Science at the University of Auckland!
-- **2024-08** 🎉 One paper was accepted by ICONIP 2024, see u guys in Auckland this December!
-- **2024-08** 📍 PC Member for ICONIP 2024.
-- **2024-07** 🤗 Go to Yokohama, Japan to attend WCCI 2024 and present the paper on-site. Looking forward to meeting you guys!
-- **2024-05** 📍 As a local volunteer at AAMAS 2024 (New Zealand), looking forward to meeting more people and new inspirations.
-- **2024-03** 🎉 Two papers were accepted by WCCI 2024 (1st and 3rd author), the first time I published in the real sense.
-- **2023-12** 🎉 One paper was accepted by AAAI 2024 NucLeaR Workshop, which is the starting point of my scientific research career!
+- **2026-08** 🎉 One of our papers was accepted at EMNLP 2026. <!-- paper | accepted | EMNLP 2026 -->
+- **2026-07** 🎉 Two papers accepted at ACM MM 2026, [SDO](https://arxiv.org/abs/2608.13820) and [BedaiaTi.ai](https://doi.org/10.1145/3767308.3839027). <!-- paper | accepted | ACM MM 2026 -->
+- **2026-05** 🎉 R-Debater was [nominated for Best Paper](https://cyprusconferences.org/aamas2026/awards/) at AAMAS 2026. <!-- award | nominated | AAMAS 2026 -->
+- **2026-04** 🎉 I passed my provisional year review and became a PhD candidate. <!-- academic | passed | University of Auckland -->
+- **2026-01** 🎉 [Our survey](https://doi.org/10.1007/s10462-025-11482-6) on consistency in AI-generated storybooks was accepted (second author). <!-- paper | accepted | Artificial Intelligence Review -->
+- **2025-12** 🎉 Our paper won the Best Multimedia Award at ACM Multimedia Asia 2025. <!-- award | won | ACM MM Asia 2025 -->
+- **2025-12** 🎉 I’m a co-first author of [R-Debater](https://ifaamas.org/Proceedings/aamas2026/pdfs/XWXH6253.pdf), accepted at AAMAS 2026. <!-- paper | accepted | AAMAS 2026 -->
+- **2025-10** 🎉 IJCNLP-AACL 2025 accepted [our paper on generating business process models from text](https://aclanthology.org/2025.findings-ijcnlp.31/). <!-- paper | accepted | IJCNLP-AACL 2025 -->
+- **2025-10** 🎉 My first-author paper [CharCom](https://doi.org/10.1145/3743093.3770985) was accepted at ACM Multimedia Asia 2025. See you in Malaysia! <!-- paper | accepted | ACM MM Asia 2025 -->
+- **2025-03** 🎉 I accepted a PhD offer from the University of Auckland and plan to start in April. <!-- academic | offered | University of Auckland -->
+- **2024-12** 📍 Prof. Toru Takisaka invited me to UESTC to discuss LLM reasoning and model checking. <!-- travel | visited | UESTC -->
+- **2024-11** 📍 On my second trip to Japan, I attended PAKW 2024 in Kyoto and visited Osaka, Mount Fuji and Tokyo. <!-- travel | attended | PAKW 2024 · Kyoto -->
+- **2024-09** 🤗 I earned my MSc in Data Science from the [School of Computer Science](https://www.auckland.ac.nz/en/science/about-the-faculty/school-of-computer-science.html) at the University of Auckland. <!-- academic | graduated | University of Auckland -->
+- **2024-08** 🎉 ICONIP 2024 accepted [our paper on weak supervision for speech recognition](https://doi.org/10.1007/978-981-96-7036-9_10). See you in Auckland in December! <!-- paper | accepted | ICONIP 2024 -->
+- **2024-08** 📍 I joined the program committee for ICONIP 2024. <!-- service | joined | ICONIP 2024 -->
+- **2024-07** 🤗 I presented our paper in person at WCCI 2024 in Yokohama, Japan. <!-- travel | presented | WCCI 2024 · Yokohama -->
+- **2024-05** 📍 I volunteered at AAMAS 2024 in New Zealand. <!-- service | volunteered | AAMAS 2024 -->
+- **2024-03** 🎉 WCCI 2024 accepted two of our papers. I was first author on one and third author on the other. <!-- paper | accepted | WCCI 2024 -->
+- **2023-12** 🎉 My research journey began with a paper accepted at the AAAI 2024 NucLeaR Workshop. <!-- paper | accepted | AAAI 2024 NucLeaR Workshop -->

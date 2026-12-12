@@ -24,6 +24,7 @@
 
 - [bio.md](bio.md) 顶部的 `research` 和 `education` 对应首页两栏，`hobbies` 对应兴趣标签。联系方式集中在 `[social]`，第二行 `+++` 之后是个人简介。更新日期用 `last_updated = "2026-12-13"` 这样的格式。
 - [中文简介](../content_zh/bio.md) 只需写要覆盖的字段。头像、链接等共用数据沿用英文文件。
+- 名字下面的第一行由 `title` 和 `institution` 组成，后续短句写在两份简介的 `role_lines` 里。用 `**文字**` 标出强调部分，设置 `role_lines = []` 可只显示身份。点这行文字可暂停或继续轮播。
 - 新论文追加到 [publications.bib](publications.bib)。带 `selected = {true}` 的条目按年月从新到旧展示在首页，数量由 `bio.md` 中的 `selected_limit` 控制。目前精选 4 篇，桌面端每行 2 篇，手机端每行 1 篇。
 - `topic` 支持 `vision`（图像生成）、`agents`（智能体与推理）、`language`（语言与语音），留空时归入其他研究。`shortVenue = {ACM MM}` 控制卡片上显示的会议或期刊简称。
 - 配图放在 `public/papers/`，在论文中填写 `preview = {filename.png}`。用 `figureSource` 链接原图出处，用 `figureLicense` 链接出版版本的许可说明。展示字段不会写进读者复制的 BibTeX。

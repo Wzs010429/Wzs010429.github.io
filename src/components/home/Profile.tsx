@@ -9,6 +9,7 @@ import type { Bio } from '@/lib/content';
 import { useMessages } from '@/lib/i18n/useMessages';
 import { usePreferences } from '@/lib/preferences';
 import ProfileIcon from './ProfileIcon';
+import RoleLine from './RoleLine';
 
 // Custom ORCID icon component
 const OrcidIcon = ({ className }: { className?: string }) => (
@@ -47,6 +48,7 @@ export interface Snapshot {
 
 interface ProfileProps {
   author: Pick<Bio, 'name' | 'title' | 'institution' | 'avatar'>;
+  roleLines?: string[];
   alternateName?: string;
   social: Bio['social'];
   researchInterests?: string[];
@@ -169,17 +171,14 @@ function Contact({ social, zh }: { social: Bio['social']; zh: boolean }) {
   );
 }
 
-export default function Profile({ author, alternateName, social, researchInterests, research, education, albums }: ProfileProps) {
+export default function Profile({ author, alternateName, roleLines, social, researchInterests, research, education, albums }: ProfileProps) {
   const zh = usePreferences().locale === 'zh';
   return (
     <header className="profile">
       <div className="identity">
         <p className="prompt"><span>$</span>{zh ? '你好，我是' : 'Hi there, I’m'}</p>
         <h1><span>{author.name}</span>{alternateName && <small>{alternateName}</small>}</h1>
-        <p className="prompt role-line">
-          <span>$</span>
-          <span>{author.title} <i>@</i> <strong>{author.institution}</strong><b aria-hidden="true" /></span>
-        </p>
+        <RoleLine key={zh ? 'zh' : 'en'} title={author.title} institution={author.institution} lines={roleLines} />
       </div>
       <Portrait author={author} albums={albums} zh={zh} />
       <div className="fact-columns">

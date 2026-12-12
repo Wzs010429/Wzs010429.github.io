@@ -6,6 +6,16 @@
   background: color-mix(in srgb, var(--background) 92%, transparent);
   backdrop-filter: blur(18px);
 }
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--lilac));
+  box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 35%, transparent);
+}
 .inner, .brand, .links, .actions, .control {
   display: flex;
   align-items: center;
@@ -42,8 +52,7 @@
 .actions { gap: 8px; margin-right: -8px; }
 .control { height: 40px; justify-content: center; gap: 6px; min-width: 40px; border-radius: 8px; color: var(--muted); font-size: 14px; padding: 0 8px; }
 .control:hover, .control[data-open] { color: var(--accent); background: var(--panel); }
-.menu, .mobile { position: relative; }
-.mobile { display: none; }
+.mobile { position: relative; display: none; }
 .options {
   position: absolute;
   inset: calc(100% + 8px) 0 auto auto;
@@ -78,7 +87,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .options { transform-origin: top right; animation: open-menu .2s ease-out; }
   .control, .links a { transition: color .2s, background .2s; }
-  .menu button > svg { animation: icon-in .32s ease-out; }
+  .theme svg { animation: icon-in .42s ease-out; transition: transform .26s ease-out; }
+  .theme:hover svg { transform: rotate(18deg); }
+  .theme:active svg { transform: scale(.8); }
 }
 @keyframes open-menu { from { opacity: 0; transform: translateY(-5px) scale(.98); } }
-@keyframes icon-in { from { opacity: .3; transform: rotate(-32deg); } }
+@keyframes icon-in { from { opacity: .3; transform: rotate(-60deg) scale(.7); } }

@@ -1,9 +1,10 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, MenuButton, MenuItems, MenuItem } from '@headlessui/react';
-import { Check, Languages, Menu as Bars, Monitor, Moon, Sun, X } from 'lucide-react';
+import { Languages, Menu as Bars, Moon, Sun, X } from 'lucide-react';
 import { usePreferences } from '@/lib/preferences';
 import { useMessages } from '@/lib/i18n/useMessages';
 import styles from './Navigation.module.css';
@@ -13,33 +14,48 @@ interface NavigationProps {
   siteTitle: string;
 }
 
-const themeIcons = { dark: Moon, light: Sun, system: Monitor };
-
-function ThemeMenu() {
-  const { theme: current, update } = usePreferences();
-  const labels = useMessages().theme;
-  const Icon = themeIcons[current];
+function ThemeSwitch() {
+  const { theme, update } = usePreferences();
+  const next = theme === 'dark' ? 'light' : 'dark';
+  const label = useMessages().theme[next];
+  const Icon = next === 'light' ? Sun : Moon;
 
   return (
-    <Menu as="div" className={styles.menu}>
-      <MenuButton aria-label={labels.currentTheme + ' · ' + labels[current]} className={styles.control}>
-        <Icon size={19} />
-      </MenuButton>
-      <MenuItems modal={false} className={styles.options}>
-        {(['light', 'dark', 'system'] as const).map(option => {
-          const OptionIcon = themeIcons[option];
-          return (
-            <MenuItem key={option}>
-              <button type="button" onClick={() => update({ theme: option })}>
-                <OptionIcon size={16} /> {labels[option]}
-                {current === option && <Check size={14} className="ml-auto text-accent" />}
-              </button>
-            </MenuItem>
-          );
-        })}
-      </MenuItems>
-    </Menu>
+    <button type="button" className={styles.control + ' ' + styles.theme} aria-label={label} title={label}
+      onClick={event => update({ theme: next }, event.currentTarget)}>
+      <Icon key={next} size={19} aria-hidden="true" />
+    </button>
   );
+}
+
+function ReadingProgress() {
+  const bar = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    let frame = 0;
+    function draw() {
+      frame = 0;
+      const range = root.scrollHeight - root.clientHeight;
+      const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+      if (bar.current) bar.current.style.transform = 'scaleX(' + fraction + ')';
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    // A paper expansion or route change can move the bottom without a scroll event.
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    draw();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+  return <span ref={bar} className={styles.progress} data-progress="" aria-hidden="true" />;
 }
 
 export default function Navigation({ siteTitle, pages }: NavigationProps) {
@@ -77,7 +93,7 @@ export default function Navigation({ siteTitle, pages }: NavigationProps) {
           <button className={styles.control} type="button" lang={nextLocale} onClick={() => update({ locale: nextLocale })}>
             <Languages size={17} /> {zh ? 'English' : '中文'}
           </button>
-          <ThemeMenu />
+          <ThemeSwitch />
           <Menu as="div" className={styles.mobile}>
             {({ open }) => (
               <>
@@ -96,6 +112,7 @@ export default function Navigation({ siteTitle, pages }: NavigationProps) {
           </Menu>
         </div>
       </div>
+      <ReadingProgress />
     </nav>
   );
 }

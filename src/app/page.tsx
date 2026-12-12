@@ -21,7 +21,8 @@ export default async function Home() {
     return (
       <>
         <Profile author={{ name, title, institution, avatar }} alternateName={name === otherName ? undefined : otherName}
-          social={social} researchInterests={research_interests} research={research} education={education} albums={albums} />
+          roleLines={data.role_lines?.filter(line => line.replaceAll('**', '').trim())} social={social}
+          researchInterests={research_interests} research={research} education={education} albums={albums} />
         <About hobbies={hobbies}>
           <ReactMarkdown components={{
             a: ({ href, children }) => (

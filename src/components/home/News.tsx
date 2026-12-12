@@ -64,6 +64,30 @@ function AucklandClock({ zh }: { zh: boolean }) {
   );
 }
 
+function Prompt({ command, searching }: { command: string; searching: boolean }) {
+  const line = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!line.current || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(line.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the whole command in the DOM. A search should echo each keystroke immediately.
+  return (
+    <span ref={line} aria-hidden="true">
+      <ChevronRight size={17} />
+      <span key={searching ? 'search' : command} className={styles.command}
+        data-typing={visible && !searching || undefined}
+        style={{ '--cells': Math.min(command.length, 64) } as CSSProperties}>
+        <code title={command}>{command}</code><i />
+      </span>
+    </span>
+  );
+}
+
 export default function News({ items, title, limit = 6 }: NewsProps) {
   const { home } = useMessages();
   const zh = usePreferences().locale === 'zh';
@@ -208,7 +232,7 @@ export default function News({ items, title, limit = 6 }: NewsProps) {
           </div>}
         </div>
         <div className={styles.prompt}>
-          <span aria-hidden="true"><ChevronRight size={17} /><code key={command}>{command}</code><i /></span>
+          <Prompt command={command} searching={!!needle && !preview} />
           <output aria-live="polite">{zh ? '共 ' + matches.length + ' 条' : matches.length + (matches.length === 1 ? ' entry' : ' entries')}</output>
           {scroll !== 'none' && <button type="button" onClick={pageThroughNews}
             aria-label={scroll === 'end' ? (zh ? '回到最新动态' : 'Back to latest news') : (zh ? '浏览更早的动态' : 'Show older news')}>

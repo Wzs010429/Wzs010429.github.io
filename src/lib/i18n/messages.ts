@@ -4,7 +4,7 @@ export const en = {
     copyManually: 'Text selected. Copy it manually.',
   },
   navigation: { openMainMenu: 'Open main menu' },
-  theme: { system: 'System', light: 'Light', dark: 'Dark', currentTheme: 'Current theme' },
+  theme: { light: 'Switch to light mode', dark: 'Switch to dark mode' },
   profile: {
     email: 'Email', workAddress: 'Work Address', googleMap: 'Google Map', sendEmail: 'Send Email',
     like: 'Like', liked: 'Liked', thanks: 'Thanks!',
@@ -24,7 +24,7 @@ export const zh: typeof en = {
     all: '全部', copyToClipboard: '复制到剪贴板', copied: '已复制', copyManually: '已选中文本，请手动复制。',
   },
   navigation: { openMainMenu: '打开主菜单' },
-  theme: { system: '跟随系统', light: '浅色', dark: '深色', currentTheme: '当前主题' },
+  theme: { light: '切换到浅色模式', dark: '切换到深色模式' },
   profile: {
     email: '邮箱', workAddress: '办公地址', googleMap: '谷歌地图', sendEmail: '发送邮件',
     like: '点赞', liked: '已点赞', thanks: '感谢支持！',

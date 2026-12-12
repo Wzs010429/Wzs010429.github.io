@@ -1,12 +1,12 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
 type Locale = 'en' | 'zh';
-type Theme = 'dark' | 'light' | 'system';
+type Theme = 'dark' | 'light';
 type Settings = { locale: Locale; theme: Theme };
-type Preferences = Settings & { update: (change: Partial<Settings>) => void };
+type Preferences = Settings & { update: (change: Partial<Settings>, origin?: HTMLElement) => void };
 
 const defaults: Settings = { locale: 'en', theme: 'dark' };
 const Context = createContext<Preferences | null>(null);
@@ -19,32 +19,40 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     setSettings({
       locale: root.lang === 'zh' ? 'zh' : 'en',
-      theme: (root.dataset.preference as Theme) || 'dark',
+      theme: root.dataset.theme === 'light' ? 'light' : 'dark',
     });
+
+    // Honor an older system preference until the visitor explicitly picks a theme.
+    if (root.dataset.preference !== 'system') return;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const follow = () => {
+      if (root.dataset.preference !== 'system') return;
+      setSettings(current => ({ ...(current ?? defaults), theme: system.matches ? 'dark' : 'light' }));
+    };
+    system.addEventListener('change', follow);
+    return () => system.removeEventListener('change', follow);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!settings) return;
     const { theme, locale } = settings;
     const root = document.documentElement;
-    const system = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => {
-      const dark = theme === 'system' ? system.matches : theme === 'dark';
-      root.classList.toggle('dark', dark);
-      root.classList.toggle('light', !dark);
-      root.dataset.theme = dark ? 'dark' : 'light';
-    };
     root.lang = root.dataset.locale = locale;
-    root.dataset.preference = theme;
-    apply();
-    if (theme !== 'system') return;
-    system.addEventListener('change', apply);
-    return () => system.removeEventListener('change', apply);
+    root.classList.toggle('dark', theme === 'dark');
+    root.classList.toggle('light', theme === 'light');
+    root.dataset.theme = theme;
   }, [settings]);
 
-  function update(change: Partial<Settings>) {
+  function update(change: Partial<Settings>, origin?: HTMLElement) {
+    const root = document.documentElement;
+    if (change.theme) root.dataset.preference = change.theme;
     const apply = () => setSettings(current => ({ ...(current ?? defaults), ...change }));
     if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (origin) {
+        const { left, top, width, height } = origin.getBoundingClientRect();
+        root.style.setProperty('--theme-origin', (left + width / 2) + 'px ' + (top + height / 2) + 'px');
+      }
+      root.dataset.transition = origin ? 'theme' : 'locale';
       document.startViewTransition(() => flushSync(apply));
     } else {
       apply();

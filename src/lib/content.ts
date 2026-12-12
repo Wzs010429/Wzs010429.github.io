@@ -38,6 +38,7 @@ export interface Bio {
   name: string;
   title: string;
   institution: string;
+  role_lines?: string[];
   description: string;
   avatar: string;
   favicon: string;

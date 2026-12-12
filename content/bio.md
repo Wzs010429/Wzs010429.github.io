@@ -2,6 +2,10 @@
 name = "Zhongsheng Wang"
 title = "PhD Student"
 institution = "University of Auckland"
+role_lines = [
+  "I study **long-horizon agents**.",
+  "How should we **reward progress**?",
+]
 avatar = "/zhongsheng.jpg"
 favicon = "/fav.png"
 last_updated = "2026-12-13"

@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowLeft, FileText } from 'lucide-react';
+import PageShell from '@/components/layout/PageShell';
 import Markdown from '@/components/Markdown';
-import './syntax.css';
 import { getNote, getNoteAssetPath, getNotes } from '@/lib/postContent';
+import { Localized } from '@/lib/preferences';
+import styles from '../../post.module.css';
+import './syntax.css';
 
 export function generateStaticParams() {
-  return getNotes().map((note) => ({ slug: note.slug }));
+  return getNotes().map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -20,10 +25,22 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   if (!note) notFound();
 
   return (
-    <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-4xl font-serif font-bold text-primary mb-2">{note.title}</h1>
-      {note.date && <p className="text-sm text-neutral-500 mb-8">{note.date}</p>}
-      <Markdown technical asset={file => getNoteAssetPath(slug, file)}>{note.content}</Markdown>
-    </article>
+    <PageShell
+      path={`post/note/${slug}`}
+      title={note.title}
+      description={note.summary}
+      aside={<Link href="/post/note" className={styles.back}>
+        <ArrowLeft size={16} aria-hidden="true" /><Localized en="All notes" zh="全部笔记" />
+      </Link>}
+      narrow
+    >
+      <article className={styles.reader}>
+        <div className={styles.meta}>
+          <span><FileText size={16} aria-hidden="true" />{slug}.md</span>
+          {note.date && <time dateTime={note.date}>{note.date}</time>}
+        </div>
+        <Markdown technical asset={file => getNoteAssetPath(slug, file)}>{note.content}</Markdown>
+      </article>
+    </PageShell>
   );
 }

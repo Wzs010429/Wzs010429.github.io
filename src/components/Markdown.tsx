@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -10,10 +10,11 @@ interface Props {
   children: string;
   asset?: (file: string) => string;
   technical?: boolean;
+  components?: Components;
 }
 
 // This component only runs at build time. No Markdown parser ships to the browser.
-export default function Markdown({ children, asset, technical = false }: Props) {
+export default function Markdown({ children, asset, technical = false, components }: Props) {
   return (
     <div className="prose">
       <ReactMarkdown
@@ -26,6 +27,7 @@ export default function Markdown({ children, asset, technical = false }: Props) 
           img: ({ src, alt }) => (
             <img loading="lazy" src={asset && typeof src === 'string' ? asset(src) : src} alt={alt || ''} />
           ),
+          ...components,
         }}
       >{children}</ReactMarkdown>
     </div>

@@ -12,7 +12,7 @@ import '@/components/home/home.css';
 export default async function Home() {
   const bios = readBios();
   const albums = await getHomeSnapshots();
-  const selected = publications(bios).filter(paper => paper.selected).slice(0, bios.en.data.selected_limit ?? 3);
+  const papers = publications(bios);
 
   function intro(locale: 'en' | 'zh') {
     const { data, content } = bios[locale];
@@ -43,7 +43,7 @@ export default async function Home() {
       <div className="site-width" id="about">
         <Localized en={intro('en')} zh={intro('zh')} />
         <Localized en={terminal('en')} zh={terminal('zh')} />
-        <SelectedPublications publications={selected} />
+        <SelectedPublications publications={papers} limit={bios.en.data.selected_limit ?? 4} />
       </div>
     </div>
   );

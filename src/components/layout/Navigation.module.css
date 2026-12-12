@@ -74,3 +74,11 @@
   .actions { gap: 2px; }
   .brand { font-size: 24px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .options { transform-origin: top right; animation: open-menu .2s ease-out; }
+  .control, .links a { transition: color .2s, background .2s; }
+  .menu button > svg { animation: icon-in .32s ease-out; }
+}
+@keyframes open-menu { from { opacity: 0; transform: translateY(-5px) scale(.98); } }
+@keyframes icon-in { from { opacity: .3; transform: rotate(-32deg); } }

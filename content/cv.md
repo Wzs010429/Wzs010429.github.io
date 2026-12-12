@@ -10,7 +10,7 @@ nav_zh = "简历"
 
 **University of Auckland**, PhD in Computer Science, 2025.04 - Present
 
-- Research focus: Consistency and Continuity in Text-to-Image Generation
+- Research focus: Design and application of reward mechanisms for reinforcement learning in long-horizon agents
 - Supervisors: Prof. Jiamou Liu and Dr. Qian Liu
 
 **University of Auckland**, MSc in Data Science, 2022.07 - 2024.09

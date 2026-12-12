@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 
 type Locale = 'en' | 'zh';
 type Theme = 'dark' | 'light' | 'system';
@@ -42,7 +43,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   }, [settings]);
 
   function update(change: Partial<Settings>) {
-    setSettings(current => ({ ...(current ?? defaults), ...change }));
+    const apply = () => setSettings(current => ({ ...(current ?? defaults), ...change }));
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => flushSync(apply));
+    } else {
+      apply();
+    }
     try {
       if (change.locale) localStorage.setItem('locale-storage', change.locale);
       if (change.theme) localStorage.setItem('theme-storage', JSON.stringify({ state: { theme: change.theme }, version: 0 }));

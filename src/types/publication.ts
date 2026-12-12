@@ -24,6 +24,14 @@ export interface Publication {
   description: string;
   selected: boolean;
   preview?: string;
+  figureSource?: string;
+  figureLicense?: string;
+  topic: string;
+  shortVenue: string;
+  status?: string;
+  slides?: string;
+  poster?: string;
+  video?: string;
   doi?: string;
   url?: string;
   pdfUrl?: string;

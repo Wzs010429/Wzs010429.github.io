@@ -347,3 +347,14 @@
   .interests span svg { display: none; }
   .home-heading h2::before { display: none; }
 }
+
+@keyframes portrait-in {
+  from { opacity: 0; transform: scale(.97); filter: saturate(.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewfinder img { animation: portrait-in .4s cubic-bezier(.19,.8,.26,1); }
+  .photo-caption, .contact-popover { animation: fade-in .22s ease-out; }
+  .like:active { transform: scale(.85); }
+  .like { transition: color .18s, transform .18s; }
+}

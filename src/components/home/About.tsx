@@ -40,12 +40,12 @@ export default function About({ children, hobbies }: AboutProps) {
     <section className="bio">
       <div className="bio-top">
         <h2><span aria-hidden="true">&gt; </span>{zh ? '关于' : 'whoami'}</h2>
-        <div className="interests">
-          {hobbies?.map((hobby, index) => {
+        {!!hobbies?.length && <div className="interests">
+          {hobbies.map((hobby, index) => {
             const Icon = icons[index];
             return <span key={hobby}>{Icon && <Icon size={14} />}{hobby}</span>;
           })}
-        </div>
+        </div>}
         <LikeButton />
       </div>
       <div className="bio-text">{children}</div>

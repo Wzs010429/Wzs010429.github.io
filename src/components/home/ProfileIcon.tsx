@@ -4,14 +4,13 @@ import { GraduationCap } from 'lucide-react';
 export default function ProfileIcon({ icon }: { icon?: string }) {
   let drawing;
   switch (icon) {
-    case 'image':
+    case 'rewards':
       drawing = <>
-        <rect x="3" y="10" width="29" height="24" rx="4" transform="rotate(-10 17 22)" fill="#135469" stroke="#64d7df" />
-        <rect x="8" y="8" width="29" height="25" rx="4" fill="#15374e" stroke="#8ce9ef" />
-        <circle cx="17" cy="16" r="3.2" fill="#ffcd83" />
-        <path d="m10 30 9-9 5 5 5-8 6 8v4z" fill="#61dfd6" />
-        <path d="m10 30 9-9 9 9z" fill="#4ba8c2" />
-        <path d="m33 0 1.7 5.2L40 7l-5.3 1.7L33 14l-1.8-5.3L26 7l5.2-1.8z" fill="#fce0a4" />
+        <rect x="3" y="5" width="34" height="30" rx="6" fill="#12394b" stroke="#80e1eb" />
+        <path d="M9 11v18h22" stroke="#6096ae" fill="none" />
+        <path d="m10 25 7-7 5 3 8-10" fill="none" stroke="#74ede0" strokeWidth="2" strokeLinejoin="round" />
+        <circle cx="17" cy="18" r="2" fill="#d6f8fa" />
+        <path d="m30 4 1.9 4.8L37 11l-5.1 2-1.9 5-2-5-5-2 5-2z" fill="#ffcb84" />
       </>;
       break;
     case 'agents':

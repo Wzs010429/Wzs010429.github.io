@@ -82,8 +82,8 @@ function Portrait({ author, albums, zh }: Pick<ProfileProps, 'author' | 'albums'
   return (
     <figure className="portrait">
       <Link className="viewfinder" href={photo.href} aria-label={index ? photo.title : gallery}>
-        <Image src={photo.src} alt={photo.title} width={552} height={552} priority={index === 0} loading={index === 0 ? undefined : 'eager'} />
-        {index > 0 && <span className="photo-caption">{photo.title}<ArrowUpRight size={16} /></span>}
+        <Image key={photo.src} src={photo.src} alt={photo.title} width={552} height={552} priority={index === 0} loading={index === 0 ? undefined : 'eager'} />
+        {index > 0 && <span key={photo.src + '-title'} className="photo-caption">{photo.title}<ArrowUpRight size={16} /></span>}
       </Link>
       <figcaption className="filmstrip">
         {photos.map((item, i) => (

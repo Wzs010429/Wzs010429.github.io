@@ -1,8 +1,13 @@
 import { notFound } from 'next/navigation';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { hasTranslation, pageSlugs, readMarkdown, type PageInfo } from '@/lib/content';
 import { Localized } from '@/lib/preferences';
 import { archiveMarkdown } from '@/lib/news';
 import Markdown from '@/components/Markdown';
+import PageShell from '@/components/layout/PageShell';
+import SectionNav from './SectionNav';
+import { sectionsFor, records } from './records';
+import styles from './document.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,7 +17,31 @@ export function generateStaticParams() {
 
 function page(slug: string, locale: 'en' | 'zh' = 'en') {
   if (!pageSlugs().includes(slug)) notFound();
-  return readMarkdown<PageInfo>(slug + '.md', locale);
+  const { data, content } = readMarkdown<PageInfo>(slug + '.md', locale);
+  let body = content;
+  const links = [...(data.action_links || [])];
+
+  // Move a standalone line of local CV downloads into the header. Leave prose intact.
+  if (slug === 'cv') {
+    const [first] = content.split('\n', 1);
+    const pdfLink = /\[([^\]]+)\]\((\/(?!\/)[^\s)]+\.pdf)\)/gi;
+    if (!first.replace(pdfLink, '').replace(/[\s·]/g, '')) {
+      for (const [, label, href] of first.matchAll(pdfLink)) links.push({ label, href });
+      body = content.slice(first.length).trimStart();
+    }
+  }
+
+  if (slug === 'news') {
+    const seen = new Set<string>();
+    body = archiveMarkdown(content).replace(/^-\s+\*\*(\d{4})-\d{2}\*\*/gm, (item, year) => {
+      if (seen.has(year)) return item;
+      seen.add(year);
+      return '\n## ' + year + '\n\n' + item;
+    });
+  }
+
+  const sections = sectionsFor(body);
+  return { data, body, links, sections };
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -21,22 +50,53 @@ export async function generateMetadata({ params }: Props) {
   return { title: data.title || slug, description: data.description };
 }
 
+function Actions({ links }: Pick<ReturnType<typeof page>, 'links'>) {
+  return (
+    <div className={styles.actions}>
+      {links.map(({ href, label }) => {
+        const download = /^\/(?!\/).+\.pdf$/i.test(href);
+        const Icon = download ? Download : ArrowUpRight;
+        return (
+          <a key={href} href={href} download={download} target={download ? undefined : '_blank'} rel="noopener noreferrer">
+            <Icon size={16} aria-hidden />{label}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function Document({ slug, source, lang }: { slug: string; source: ReturnType<typeof page>; lang: string }) {
+  const { body, sections } = source;
+  const indexed = sections.length > 1;
+  return (
+    <div className={indexed ? styles.columns : undefined}>
+      {indexed && <SectionNav sections={sections} />}
+      <article className={styles.document} data-page={slug} lang={lang}>
+        <Markdown components={records(slug, sections)}>{body}</Markdown>
+      </article>
+    </div>
+  );
+}
+
 export default async function MarkdownPage({ params }: Props) {
   const { slug } = await params;
-  const original = page(slug);
-  function render({ data, content }: typeof original) {
-    return (
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl font-serif font-bold text-primary mb-4">{data.title || original.data.title || slug}</h1>
-        {data.action_links?.map(link => (
-          <a key={link.href} href={link.href} className="inline-block mr-3 mb-6 text-accent" target="_blank" rel="noopener noreferrer">{link.label}</a>
-        ))}
-        {data.description && <p className="text-lg text-neutral-600 dark:text-neutral-500 mb-8">{data.description}</p>}
-        <Markdown>{slug === 'news' ? archiveMarkdown(content) : content}</Markdown>
-      </article>
-    );
-  }
-  return hasTranslation(slug + '.md')
-    ? <Localized en={render(original)} zh={render(page(slug, 'zh'))} />
-    : render(original);
+  const en = page(slug);
+  const zh = hasTranslation(slug + '.md') ? page(slug, 'zh') : undefined;
+  const title = en.data.title || slug;
+  const hasLinks = en.links.length || zh?.links.length;
+
+  return (
+    <PageShell
+      path={slug}
+      title={{ en: title, zh: zh?.data.title || en.data.nav_zh || title }}
+      description={zh?.data.description ? { en: en.data.description || '', zh: zh.data.description } : en.data.description}
+      narrow={en.sections.length < 2 && (zh?.sections.length ?? 0) < 2}
+      aside={hasLinks ? <Localized en={<Actions links={en.links} />} zh={<Actions links={zh?.links || en.links} />} /> : undefined}
+    >
+      {zh ? (
+        <Localized en={<Document slug={slug} source={en} lang="en" />} zh={<Document slug={slug} source={zh} lang="zh" />} />
+      ) : <Document slug={slug} source={en} lang="en" />}
+    </PageShell>
+  );
 }

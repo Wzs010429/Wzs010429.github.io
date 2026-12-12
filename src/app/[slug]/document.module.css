@@ -1,0 +1,195 @@
+.actions, .actions a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.actions a {
+  padding: 9px 14px;
+  min-height: 42px;
+  color: var(--foreground);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 500 14px/1.35 var(--font-sans);
+  transition: border-color .18s, color .18s;
+}
+.actions a svg { color: var(--accent); }
+.actions a:hover { border-color: var(--accent); color: var(--accent); }
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(170px, 20%) minmax(0, 1fr);
+  align-items: start;
+  gap: 5%;
+}
+.index {
+  position: sticky;
+  top: calc(var(--nav-height) + 28px);
+  max-height: calc(100dvh - var(--nav-height) - 56px);
+  overflow: auto;
+  padding: 6px;
+  margin: 0 -6px;
+}
+.index div {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  font: 550 12px/1.5 var(--font-mono);
+  margin-bottom: 14px;
+}
+.index a {
+  display: block;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+  padding: 9px 14px;
+  overflow-wrap: anywhere;
+  transition: color .18s, border-color .18s;
+}
+.index a:hover { color: var(--foreground); }
+.index a[aria-current] { color: var(--accent); border-color: currentColor; font-weight: 550; }
+
+.document :global(.prose) { color: var(--primary-light); }
+.document :global(.prose) > h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  font: 600 clamp(22px, 2vw, 26px)/1.35 var(--font-serif);
+  letter-spacing: -.025em;
+  margin: 42px 0 18px;
+}
+.document :global(.prose) > h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.document :global(.prose) > h3,
+.document .appointment strong {
+  font: 600 clamp(17px,1.45vw,20px)/1.45 var(--font-serif);
+  color: var(--foreground);
+  letter-spacing: -.015em;
+}
+.document :global(.prose) > h3 { margin: 24px 0 6px; }
+.document :global(.prose) > :first-child { margin-top: 0; }
+.document :global(.prose) > h2 + h3 { margin-top: 0; }
+.document :global(.prose) ul li::marker { color: var(--accent); }
+.document .role,
+.document .appointment {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 20px;
+  margin-bottom: 8px;
+}
+.document .role strong { color: var(--muted); font-size: 15px; font-weight: 500; }
+.document .period {
+  margin-left: auto;
+  color: var(--accent);
+  font: 500 13px/1.5 var(--font-mono);
+}
+
+/* Courses, distinctions and reviewer appointments share a title + date row. */
+.document:is([data-page="teaching"], [data-page="awards"], [data-page="services"]) :global(.prose) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 18px;
+}
+.document :global(.prose) > * { grid-column: 1 / -1; }
+.document :global(.prose) > h3:has(+ .role) { grid-column: 1; }
+.document h3 + .role { display: contents; }
+.document .role > .period { grid-area: auto / 2; align-self: end; margin-bottom: 9px; }
+.document .role > strong { grid-area: auto / 1 / auto / -1; margin-bottom: 6px; }
+.document[data-page="teaching"] .code {
+  display: block;
+  color: var(--warm);
+  margin-bottom: 6px;
+  font: 500 13px/1.55 var(--font-mono);
+  letter-spacing: .02em;
+}
+.document[data-page="teaching"] :global(.prose) > p:not(.role) { margin-bottom: 3px; font-size: 15px; }
+.document[data-page="teaching"] :global(.prose) > p.tags { color: var(--muted); font-size: 13px; }
+.document[data-page="awards"] :global(.prose) > h3 { padding-top: 17px; border-top: 1px solid var(--line); margin-top: 12px; }
+.document[data-page="awards"] :global(.prose) > h3:first-child { margin-top: 0; }
+.document[data-page="awards"] .period { color: var(--warm); }
+.document[data-page="services"] :global(.prose) > h3 + p:has(> strong:only-child) {
+  grid-column: 2;
+  align-self: end;
+  margin-bottom: 7px;
+  font: 500 13px/1.5 var(--font-mono);
+}
+.document[data-page="services"] :global(.prose) > h3:has(+ p > strong:only-child) { grid-column: 1; }
+.document :global(.prose) ul:has(> .field) { padding: 0; list-style-position: inside; }
+.document li.field {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 7px 0;
+}
+.field span { flex-shrink: 0; max-width: 100%; color: var(--muted); font-weight: 550; }
+.document[data-page="services"] .field span { color: var(--warm); font: 500 14px/1.5 var(--font-mono); }
+
+/* The degree or employer, dates and supporting bullets stay together. */
+.document .appointment { margin-top: 24px; }
+.appointment .detail { flex-basis: 100%; font-weight: 500; }
+.document .appointment + ul { color: var(--muted); font-size: 15px; }
+.document[data-page="cv"] .field span { flex: 0 0 164px; }
+
+.document[data-page="news"] :global(.prose) > ul {
+  padding: 0;
+  list-style: none;
+}
+.document[data-page="news"] :global(.prose) > ul > li {
+  position: relative;
+  margin: 0;
+  padding: 13px 0 13px 100px;
+  border-bottom: 1px solid var(--line);
+}
+.document[data-page="news"] li > strong:first-child,
+.document[data-page="news"] li > p:first-child > strong:first-child {
+  position: absolute;
+  left: 0;
+  top: 16px;
+  font: 500 14px/1.5 var(--font-mono);
+  color: var(--warm);
+}
+.document[data-page="news"] a { text-underline-offset: 3px; }
+.document[data-page="news"] :global(.prose) > h2 { margin-bottom: 5px; }
+
+@media (max-width: 880px) {
+  .columns { display: block; }
+  .index {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 0;
+    margin: 0 0 24px;
+    border-bottom: 1px solid var(--line);
+    max-height: none;
+    overflow: visible;
+  }
+  .index div { display: none; }
+  .index a { border: 0; border-bottom: 2px solid transparent; padding: 8px 0; font-size: 14px; }
+}
+@media (max-width: 580px) {
+  .actions { gap: 7px; }
+  .actions a { padding: 8px 10px; font-size: 13px; gap: 6px; }
+  .document:is([data-page="teaching"], [data-page="awards"], [data-page="services"]) :global(.prose) { display: block; }
+  .document h3 + .role { display: flex; margin-bottom: 6px; }
+  .document .role > strong { margin-bottom: 0; }
+  .document .period, .document .role > .period { margin: 0; }
+  .document .appointment { display: grid; gap: 4px; }
+  .document[data-page="cv"] li.field { display: block; }
+  .document[data-page="cv"] .field span { display: block; }
+  .document[data-page="news"] :global(.prose) > ul > li { padding-left: 0; }
+  .document[data-page="news"] li > strong:first-child,
+  .document[data-page="news"] li > p:first-child > strong:first-child {
+    position: static;
+    display: block;
+    margin-bottom: 5px;
+  }
+}

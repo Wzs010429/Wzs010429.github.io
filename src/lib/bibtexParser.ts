@@ -16,7 +16,10 @@ const types: Record<string, string> = {
   techreport: 'technical-report', unpublished: 'preprint', misc: 'preprint',
 };
 const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-const siteFields = new Set(['selected', 'preview', 'description', 'keywords', 'code']);
+const siteFields = new Set([
+  'selected', 'preview', 'description', 'keywords', 'code', 'figuresource', 'figurelicense',
+  'topic', 'shortvenue', 'status', 'slides', 'poster', 'video',
+]);
 
 function text(value?: string) {
   return parseBibTeXInline(value).plainText;
@@ -84,6 +87,14 @@ export function parseBibTeX(raw: string, authorNames: string[]): Publication[] {
         url: tags.url,
         pdfUrl: tags.pdfUrl,
         code: tags.code,
+        slides: tags.slides,
+        poster: tags.poster,
+        video: tags.video,
+        figureSource: tags.figureSource,
+        figureLicense: tags.figureLicense,
+        topic: tags.topic || 'other',
+        shortVenue: tags.shortVenue || text(tags.journal || tags.booktitle || tags.venue),
+        status: tags.status,
         bibtex: citation(entry),
       };
     })

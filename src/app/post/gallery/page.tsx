@@ -1,40 +1,44 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight, Camera, Images } from 'lucide-react';
+import PageShell from '@/components/layout/PageShell';
 import { getGalleryAlbums } from '@/lib/postContent';
+import { Localized } from '@/lib/preferences';
+import styles from '../post.module.css';
 
-export const metadata: Metadata = {
-  title: 'Gallery',
-  description: 'Photos and visual moments from life and travel.',
-};
+const description = { en: 'Photos from conferences and travels.', zh: '学术会议与旅途中的照片。' };
+export const metadata: Metadata = { title: 'Gallery', description: description.en };
 
 export default function GalleryPage() {
   const albums = getGalleryAlbums();
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-4xl font-serif font-bold text-primary mb-4">Gallery</h1>
-      <p className="text-lg text-neutral-600 dark:text-neutral-500 mb-8 max-w-2xl">
-        Photos and visual moments from life and travel.
-      </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {albums.map((album) => (
-          <Link key={album.slug} href={`/post/gallery/${album.slug}`} className="group rounded-xl overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:shadow-lg transition-all duration-200">
-            {album.cover && (
-              <div className="relative aspect-video bg-neutral-100 dark:bg-neutral-800">
-                <Image src={album.cover} alt={album.title} fill className="object-cover transition-transform duration-200 group-hover:scale-[1.02]" />
+    <PageShell path="post/gallery" title={{ en: 'Gallery', zh: '相册' }} description={description}>
+      <div className={styles.collections}>
+        {albums.map(({ slug, title, date, images, cover, highlight, description }) => {
+          const previews = [...new Set([cover, highlight, ...images].filter((src): src is string => !!src))].slice(0, 3);
+          return (
+            <Link key={slug} href={`/post/gallery/${slug}`} className={styles.collection}>
+              <div className={styles.previews}>
+                {previews.map(src => (
+                  <span key={src}><Image src={src} alt="" fill sizes="(max-width: 720px) 66vw, 350px" /></span>
+                ))}
+                {!previews.length && <Camera aria-hidden="true" />}
               </div>
-            )}
-            <div className="p-5">
-              <div className="flex justify-between gap-4">
-                <h2 className="text-xl font-semibold text-primary">{album.title}</h2>
-                {album.date && <span className="text-sm text-neutral-500">{album.date}</span>}
+              <div className={styles.meta}>
+                {date && <time dateTime={date}>{date}</time>}
+                <span><Images size={15} aria-hidden="true" />
+                  <Localized en={`${images.length} ${images.length === 1 ? 'photo' : 'photos'}`} zh={`${images.length} 张照片`} />
+                </span>
               </div>
-              {album.description && <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-500">{album.description}</p>}
-            </div>
-          </Link>
-        ))}
+              <h2>{title}<ArrowUpRight aria-hidden="true" /></h2>
+              {description && <p>{description}</p>}
+            </Link>
+          );
+        })}
       </div>
-    </div>
+      {!albums.length && <Localized en="No albums yet." zh="还没有相册。" />}
+    </PageShell>
   );
 }

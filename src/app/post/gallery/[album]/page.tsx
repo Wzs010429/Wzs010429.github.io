@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import PageShell from '@/components/layout/PageShell';
 import Markdown from '@/components/Markdown';
 import { getGalleryAlbum, getGalleryAlbums, getGalleryAssetPath } from '@/lib/postContent';
+import { Localized } from '@/lib/preferences';
+import PhotoGrid from './PhotoGrid';
+import styles from '../../post.module.css';
 
 export function generateStaticParams() {
-  return getGalleryAlbums().map((album) => ({ album: album.slug }));
+  return getGalleryAlbums().map(({ slug }) => ({ album: slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ album: string }> }): Promise<Metadata> {
@@ -20,21 +25,18 @@ export default async function GalleryAlbumPage({ params }: { params: Promise<{ a
   if (!album) notFound();
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-4xl font-serif font-bold text-primary mb-4">{album.title}</h1>
-      {album.description && <p className="text-lg text-neutral-600 dark:text-neutral-500 mb-8 max-w-2xl">{album.description}</p>}
+    <PageShell
+      path={`post/gallery/${slug}`}
+      title={album.title}
+      description={album.description}
+      aside={<Link href="/post/gallery" className={styles.back}>
+        <ArrowLeft size={16} aria-hidden="true" /><Localized en="All albums" zh="全部相册" />
+      </Link>}
+    >
       {album.content && album.content !== album.description && (
-        <div className="mb-8 max-w-3xl">
-          <Markdown asset={file => getGalleryAssetPath(slug, file)}>{album.content}</Markdown>
-        </div>
+        <Markdown asset={file => getGalleryAssetPath(slug, file)}>{album.content}</Markdown>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {album.images.map((src) => (
-          <div key={src} className="relative aspect-[4/3] rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 shadow-sm border border-neutral-200 dark:border-neutral-800">
-            <Image src={src} alt={album.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-          </div>
-        ))}
-      </div>
-    </div>
+      <PhotoGrid title={album.title} images={album.images} date={album.date} />
+    </PageShell>
   );
 }

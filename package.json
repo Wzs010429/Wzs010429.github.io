@@ -1,24 +1,23 @@
 {
-  "name": "PRISM",
-  "version": "1.3.3",
+  "name": "zhongsheng-wang-site",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "assets:convert": "node scripts/convert-post-assets.mjs",
     "prebuild": "npm run assets:convert",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory out",
+    "lint": "eslint src scripts",
+    "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",
-    "@heroicons/react": "^2.2.0",
-    "bibtex-parse-js": "^0.0.24",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.18.1",
+    "@orcid/bibtex-parse-js": "0.0.25",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.22",
     "lucide-react": "^0.515.0",
-    "next": "15.3.3",
-    "next-themes": "^0.4.6",
+    "next": "^15.3.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
@@ -27,8 +26,7 @@
     "remark-gfm": "^4.0.0",
     "remark-math": "^6.0.0",
     "sharp": "^0.34.2",
-    "smol-toml": "^1.5.2",
-    "zustand": "^5.0.5"
+    "smol-toml": "^1.5.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -37,14 +35,9 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.3",
-    "lightningcss": "^1",
-    "svg2ico": "^1.0.35",
+    "eslint-config-next": "^15.3.3",
     "tailwindcss": "^4",
     "typescript": "^5"
-  },
-  "optionalDependencies": {
-    "lightningcss-linux-x64-gnu": "^1"
   },
   "engines": {
     "node": ">=22.0.0"

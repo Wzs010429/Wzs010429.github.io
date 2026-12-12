@@ -1,3 +1,9 @@
++++
+title = "CV"
+nav_order = 4
+nav_zh = "简历"
++++
+
 [CV (Chinese PDF)](/CV_CN.pdf) · [CV (English PDF)](/CV_Eng.pdf)
 
 ## Education

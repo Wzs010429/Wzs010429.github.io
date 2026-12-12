@@ -7,19 +7,15 @@ import {
   GitBranch, GraduationCap, Library, ListFilter, MapPin, Newspaper, Search,
   SquareTerminal, Trophy, X,
 } from 'lucide-react';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { usePreferences } from '@/lib/preferences';
 import { useMessages } from '@/lib/i18n/useMessages';
 import { readEvent, type NewsItem } from '@/lib/news';
 import styles from './News.module.css';
-
-export type { NewsItem };
 
 interface NewsProps {
   items: NewsItem[];
   title?: string;
   limit?: number;
-  showViewAll?: boolean;
-  viewAllHref?: string;
 }
 
 const categories = {
@@ -68,9 +64,9 @@ function AucklandClock({ zh }: { zh: boolean }) {
   );
 }
 
-export default function News({ items, title, limit = 6, showViewAll = false, viewAllHref = '/news' }: NewsProps) {
+export default function News({ items, title, limit = 6 }: NewsProps) {
   const { home } = useMessages();
-  const zh = useLocaleStore(state => state.locale === 'zh');
+  const zh = usePreferences().locale === 'zh';
   const lang = zh ? 1 : 0;
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
@@ -130,7 +126,7 @@ export default function News({ items, title, limit = 6, showViewAll = false, vie
     <section id="news" aria-label={heading} className={'home-section ' + styles.section}>
       <div className={styles.heading}>
         <h2>{heading}<span aria-hidden="true">NEWS</span></h2>
-        {showViewAll && <Link href={viewAllHref}>{home.viewAll} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+        <Link href="/news">{home.viewAll} <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
       <div className={styles.window}>
         <div className={styles.titleBar}>

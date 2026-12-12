@@ -1,80 +1,54 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
+import { useEffect, useState } from 'react';
+import { Camera, Gamepad2, Heart, Utensils } from 'lucide-react';
 import { useMessages } from '@/lib/i18n/useMessages';
+import { usePreferences } from '@/lib/preferences';
 
 interface AboutProps {
-    content: string;
-    title?: string;
+  children: React.ReactNode;
+  hobbies?: string[];
 }
 
-const linkClassName = "text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm";
+const icons = [Camera, Utensils, Gamepad2];
+const likeKey = 'jiale-website-user-liked';
 
-function isInternalLink(href?: string) {
-    return Boolean(href?.startsWith('/') && !href.startsWith('//'));
+function LikeButton() {
+  const [liked, setLiked] = useState(false);
+  const { profile } = useMessages();
+  useEffect(() => {
+    try { setLiked(localStorage.getItem(likeKey) === 'true'); } catch { /* Storage is optional. */ }
+  }, []);
+  return (
+    <button type="button" className="like" aria-pressed={liked} aria-label={liked ? profile.liked : profile.like}
+      title={liked ? profile.thanks : profile.like}
+      onClick={() => {
+        setLiked(!liked);
+        try {
+          if (liked) localStorage.removeItem(likeKey);
+          else localStorage.setItem(likeKey, 'true');
+        } catch { /* Keep the in-session state. */ }
+      }}>
+      <Heart size={18} fill={liked ? 'currentColor' : 'none'} />
+    </button>
+  );
 }
 
-function isExternalLink(href?: string) {
-    return Boolean(href?.startsWith('http://') || href?.startsWith('https://'));
-}
-
-export default function About({ content, title }: AboutProps) {
-    const messages = useMessages();
-    const resolvedTitle = title || messages.home.about;
-
-    return (
-        <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-        >
-            <h2 className="text-2xl font-serif font-bold text-primary mb-4">{resolvedTitle}</h2>
-            <div className="text-neutral-700 dark:text-neutral-600 leading-relaxed">
-                <ReactMarkdown
-                    components={{
-                        h1: ({ children }) => <h1 className="text-3xl font-serif font-bold text-primary mt-8 mb-4">{children}</h1>,
-                        h2: ({ children }) => <h2 className="text-2xl font-serif font-bold text-primary mt-8 mb-4 border-b border-neutral-200 dark:border-neutral-800 pb-2">{children}</h2>,
-                        h3: ({ children }) => <h3 className="text-xl font-semibold text-primary mt-6 mb-3">{children}</h3>,
-                        p: ({ children }) => <p className="mb-4 last:mb-0">{children}</p>,
-                        ul: ({ children }) => <ul className="list-disc list-inside mb-4 space-y-1 ml-4">{children}</ul>,
-                        ol: ({ children }) => <ol className="list-decimal list-inside mb-4 space-y-1 ml-4">{children}</ol>,
-                        li: ({ children }) => <li className="mb-1">{children}</li>,
-                        a: ({ href, children, ...props }) => {
-                            if (isInternalLink(href)) {
-                                return (
-                                    <Link href={href as string} className={linkClassName} {...props}>
-                                        {children}
-                                    </Link>
-                                );
-                            }
-
-                            const external = isExternalLink(href);
-                            return (
-                                <a
-                                    href={href}
-                                    {...props}
-                                    target={external ? "_blank" : undefined}
-                                    rel={external ? "noopener noreferrer" : undefined}
-                                    className={linkClassName}
-                                >
-                                    {children}
-                                </a>
-                            );
-                        },
-                        blockquote: ({ children }) => (
-                            <blockquote className="border-l-4 border-accent/50 pl-4 italic my-4 text-neutral-600 dark:text-neutral-500">
-                                {children}
-                            </blockquote>
-                        ),
-                        strong: ({ children }) => <strong className="font-semibold text-primary">{children}</strong>,
-                        em: ({ children }) => <em className="italic text-neutral-600 dark:text-neutral-500">{children}</em>,
-                    }}
-                >
-                    {content}
-                </ReactMarkdown>
-            </div>
-        </motion.section>
-    );
+export default function About({ children, hobbies }: AboutProps) {
+  const zh = usePreferences().locale === 'zh';
+  return (
+    <section className="bio">
+      <div className="bio-top">
+        <h2><span aria-hidden="true">&gt; </span>{zh ? '关于' : 'whoami'}</h2>
+        <div className="interests">
+          {hobbies?.map((hobby, index) => {
+            const Icon = icons[index];
+            return <span key={hobby}>{Icon && <Icon size={14} />}{hobby}</span>;
+          })}
+        </div>
+        <LikeButton />
+      </div>
+      <div className="bio-text">{children}</div>
+    </section>
+  );
 }

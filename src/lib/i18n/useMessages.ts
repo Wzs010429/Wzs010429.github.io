@@ -1,9 +1,8 @@
 'use client';
 
-import { getMessages } from '@/lib/i18n/messages';
-import { useLocaleStore } from '@/lib/stores/localeStore';
+import { usePreferences } from '../preferences';
+import { en, zh } from './messages';
 
 export function useMessages() {
-  const locale = useLocaleStore((state) => state.locale);
-  return getMessages(locale);
+  return usePreferences().locale === 'zh' ? zh : en;
 }

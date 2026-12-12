@@ -1,136 +1,54 @@
-# Content Editing Guide
+# 如何更新主页
 
-Most visible website content lives in this folder. After editing these files, commit and push; GitHub Actions will build the site automatically.
+## 写一条动态
 
-## Profile and Homepage
-
-- `bio.md`: main biography text on the homepage.
-- `bio.md` frontmatter: short profile lists such as research interests and hobbies.
-- `about.toml`: homepage section layout.
-- `news.md`: news shown on the News page and parsed for the homepage News list.
-
-News format:
+把新动态放在 [news.md](news.md) 顶部的第二行 `+++` 之后。每条占一个列表项，最新的放在最前面。首页终端和 [完整归档](https://jkwzs.cn/news/) 会一起更新。
 
 ```md
-- **2026-06** Your news text here.
+- **2026-07** Two papers accepted at ACM MM 2026, [SDO](https://arxiv.org/abs/2608.13820) and [BedaiaTi.ai](https://doi.org/10.1145/3767308.3839027). <!-- paper | accepted | ACM MM 2026 -->
 ```
 
-### News terminal
+只写 `- **年-月** 正文` 也可以。行尾的注释依次填写类别、状态和简短标题。链接在终端显示为按钮，在归档保留原文。顶部的 `heading` 控制首页标题，`rows` 控制滚动区高度，搜索覆盖所有动态。
 
-Continue to add one Markdown bullet per event, newest first. Add a matching line in `content_zh/news.md` for Chinese. An optional comment adds the category, action and short event name used on the homepage.
+| 类别 | 可用状态举例 |
+| --- | --- |
+| 论文 `paper` | `accepted` |
+| 奖项 `award` | `nominated`、`won` |
+| 学业 `academic` | `passed`、`offered`、`graduated`、`joined` |
+| 访问 `travel` | `visited`、`attended`、`presented` |
+| 服务 `service` | `joined`、`volunteered` |
 
-```md
-- **2026-07** ACM MM 2026 accepted [SDO](https://arxiv.org/abs/2608.13820). <!-- paper | accepted | ACM MM 2026 -->
-```
+中文动态单独维护在 [content_zh/news.md](../content_zh/news.md)。日期、类别、状态保持一致，正文用中文写。
 
-Use `paper`, `award`, `academic`, `travel` or `service` for the category. The English and Chinese editions use the same keys. Supported actions are `accepted`, `nominated`, `won`, `passed`, `offered`, `visited`, `attended`, `graduated`, `joined`, `presented` and `volunteered`. Ordinary bullets without metadata appear under News.
+## 个人资料与论文
 
-Inline links become buttons in the terminal and remain inline on the archive page. The News section’s `limit` in `about.toml` sets the approximate number of rows visible before scrolling. Search and filtering cover the entire file.
+- [bio.md](bio.md) 顶部的 `research` 和 `education` 对应首页两栏，`hobbies` 对应兴趣标签。联系方式集中在 `[social]`，第二行 `+++` 之后是个人简介。更新日期用 `last_updated = "2026-12-13"` 这样的格式。
+- [中文简介](../content_zh/bio.md) 只需写要覆盖的字段。头像、链接等共用数据沿用英文文件。
+- 新论文追加到 [publications.bib](publications.bib)。带 `selected = {true}` 的条目按年月从新到旧展示在首页，数量由 `bio.md` 中的 `selected_limit` 控制。配图放在 `public/papers/`，在论文里填写 `preview = {filename.png}`。可以添加 `doi`、`url`、`code`、`abstract` 和 `description`。
+- 中英文简历文件分别是 `public/CV_CN.pdf` 和 `public/CV_Eng.pdf`。网页简历正文在 [cv.md](cv.md)。
 
-## CV
+## 新增页面
 
-- `cv.md`: CV page content.
-- `cv.toml`: CV page title and Markdown source.
-- PDF files live in `public/` and are linked as `/CV_CN.pdf` or `/CV_Eng.pdf`.
-
-## Teaching, Services, and Awards
-
-These pages now use Markdown for the visible content:
-
-- `teaching.md`
-- `services.md`
-- `awards.md`
-
-Their `.toml` files only point the site to the Markdown source.
-
-## Notes
-
-Write notes in:
-
-```text
-content/notes/
-```
-
-The filename becomes the URL:
-
-```text
-content/notes/my-note.md -> /post/note/my-note/
-```
-
-Files beginning with `_`, such as `_template.md`, are ignored by the site.
-
-Note images live in:
-
-```text
-public/post/notes/
-```
-
-The note filename maps to the image folder:
-
-```text
-content/notes/my-note.md -> public/post/notes/my-note/
-```
-
-Inside the Markdown file, reference images by filename:
-
-```md
-![Image description](image.webp)
-```
-
-## Gallery
-
-Album text lives in:
-
-```text
-content/gallery/
-```
-
-Photos live in:
-
-```text
-public/post/gallery/
-```
-
-To add an album:
-
-1. Create `content/gallery/album-slug.md`.
-2. Create `public/post/gallery/album-slug/`.
-3. Put image files in that photo folder.
-
-The site automatically scans image files in the photo folder. Supported extensions are `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, and `.avif`.
-
-Album Markdown format:
+在 `content/` 下增加一个 Markdown 文件，例如 `reading.md`，就能生成 `/reading/`。文件名使用小写英文字母、数字和连字符，避开已有路由及专用名称 `bio`、`about`、`news`、`publications` 和 `post`。
 
 ```md
 +++
-title = "Album Title"
-description = "Short text for the gallery index."
-date = "2026-06"
-cover = "cover-image.webp"
+title = "Reading"
+description = "Papers and books I’m reading."
+nav_order = 5
+nav_zh = "阅读"
 +++
 
-Longer album notes can go here.
+## Books
+
+- My first book note
 ```
 
-## Image Conversion
+`nav_order` 决定页面在论文和笔记之间的顺序。省略它，页面仍可通过网址访问。要提供中文正文，创建 `content_zh/reading.md`，写上中文标题和正文即可。没有中文文件时会显示英文。
 
-Post assets are converted before the site builds:
+## 笔记与相册
 
-```bash
-npm run assets:convert
-```
-
-`npm run build` runs this automatically. The script scans:
-
-- `public/post/gallery/`
-- `public/post/notes/`
-
-It converts `.jpg`, `.jpeg`, and `.png` files to `.webp` and removes the original raster file after a successful conversion. PDF files in those post asset folders are converted to a first-page `.webp`; the original PDF is kept unless `DELETE_PDF_ORIGINALS=1` is set.
-
-## Publications
-
-- `publications.bib`: publication data in BibTeX format.
-- `publications.toml`: publication page title, description, and source file.
-- `public/papers/`: paper preview images, slides, posters, and PDFs.
-
-Use fields such as `selected = {true}`, `preview = {image.png}`, `description = {...}`, `code = {...}`, `slides = {...}`, and `poster = {...}` inside each BibTeX entry when needed.
+- 复制 [笔记模板](notes/_template.md) 为 `notes/my-note.md`，网址为 `/post/note/my-note/`。可使用表格、代码块和数学公式。图片放在 `public/post/notes/my-note/`，用 `![图注](figure.webp)` 引用。旧笔记的 `---` 简单键值格式仍受支持。
+- 复制 [相册模板](gallery/_template.md) 为 `gallery/my-album.md`，照片放在 `public/post/gallery/my-album/`。照片按文件名排序。用 `cover` 选封面，按需加 `highlight` 选第二张照片。首页按相册日期顺序取前三张缩略图。
+- 笔记和相册文件以 `_` 开头时不会生成页面。文件名和图片名需注意大小写。
+- 构建时自动为笔记和相册里的 JPG、JPEG、PNG 生成 WebP，也可以执行 `npm run assets:convert`。默认保留原图，WebP 与原图只展示一次。PDF 首页转码需本机的 Sharp 支持 PDF。相册还支持 GIF 和 AVIF。

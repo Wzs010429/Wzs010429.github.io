@@ -19,3 +19,8 @@ export function readEvent({ date, content }: NewsItem) {
   const filename = [date, slug, action].filter(Boolean).join('-') + '.md';
   return { date, category, action, title, text, links, filename };
 }
+
+export function newsItems(source: string): NewsItem[] {
+  return Array.from(source.matchAll(/^[ \t]*-[ \t]+\*\*(.+?)\*\*[ \t]*(.*)$/gm),
+    ([, date, content]) => ({ date: date.trim(), content: content.trim() }));
+}

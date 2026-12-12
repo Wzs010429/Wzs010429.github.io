@@ -1,0 +1,76 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(18px);
+}
+.inner, .brand, .links, .actions, .control {
+  display: flex;
+  align-items: center;
+}
+.inner { height: var(--nav-height); justify-content: space-between; }
+.brand {
+  font: 700 27px/1 var(--font-serif);
+  letter-spacing: -.06em;
+  background: linear-gradient(105deg, var(--name-start) 36%, var(--name-end));
+  background-clip: text;
+  color: transparent;
+  gap: 7px;
+}
+.brand span { font: 600 21px/1 var(--font-mono); letter-spacing: -.13em; color: var(--accent); }
+.links {
+  gap: clamp(19px, 2.35vw, 38px);
+  font: 500 clamp(14px, 1.15vw, 16px)/1.5 var(--font-serif);
+  color: var(--muted);
+  height: 100%;
+}
+.links a { position: relative; display: grid; align-items: center; height: 100%; }
+.links a:hover, .links a[aria-current] { color: var(--foreground); }
+.links a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 13px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 5px;
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+.links a:hover::after, .links a[aria-current]::after { transform: scaleX(1); }
+.actions { gap: 8px; margin-right: -8px; }
+.control { height: 40px; justify-content: center; gap: 6px; min-width: 40px; border-radius: 8px; color: var(--muted); font-size: 14px; padding: 0 8px; }
+.control:hover, .control[data-open] { color: var(--accent); background: var(--panel); }
+.menu, .mobile { position: relative; }
+.mobile { display: none; }
+.options {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto auto;
+  min-width: 155px;
+  background: var(--panel);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px #0003;
+  max-height: calc(100dvh - var(--nav-height) - 16px);
+  overflow: auto;
+}
+.options > * {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 7px;
+}
+.options > [data-focus], .options > [aria-current] { background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent); }
+@media (max-width: 959px) {
+  .links { display: none; }
+  .mobile { display: block; }
+  .mobile .options { width: min(250px, 85vw); }
+  .mobile .options a { padding-block: 12px; font: 500 16px/1.4 var(--font-serif); }
+  .actions { gap: 2px; }
+  .brand { font-size: 24px; }
+}

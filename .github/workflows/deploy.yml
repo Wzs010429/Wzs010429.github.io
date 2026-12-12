@@ -1,4 +1,4 @@
-name: Deploy PRISM to GitHub Pages
+name: Deploy personal site to GitHub Pages
 
 on:
   push:
@@ -26,10 +26,13 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build site
         run: npm run build
+
+      - name: Check pages and links
+        run: npm run check
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

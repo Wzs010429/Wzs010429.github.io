@@ -1,3 +1,10 @@
++++
+title = "Awards"
+description = "Honors and awards I have received."
+nav_order = 2
+nav_zh = "获奖"
++++
+
 ### The Computer Science Graduate Student Travel (CSGST) Award
 
 **University of Auckland** · 2026
@@ -18,5 +25,3 @@
 ### University-level scholarship
 
 **Southwest University** · 2020, 2021, 2022
-
-

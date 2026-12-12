@@ -1,3 +1,10 @@
++++
+title = "Teaching"
+description = "Guest lectures and courses I have taught or assisted with."
+nav_order = 1
+nav_zh = "教学"
++++
+
 ## Guest Lectures
 
 ### UoA COMPSCI 714 - AI Architecture and Design

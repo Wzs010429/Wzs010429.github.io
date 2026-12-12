@@ -1,141 +1,47 @@
-<div align="center">
-  <img src="./logo.png" alt="PRISM Logo" height="100"/>
-</div>
+# Zhongsheng Wang · 王钟声
 
-# PRISM
+[个人主页](https://jkwzs.cn/) · [科研动态](https://jkwzs.cn/#news) · [内容编辑指南](content/README.md)
 
-**English** · [中文](README_cn.md) · [Demo](https://prism-demo.pages.dev)  · [Changelog](CHANGELOG.md)
+这是我的个人学术主页。文字和数据放在 Markdown 与 BibTeX 里，首页布局由几个独立组件组成。Next.js 在构建时生成静态文件，发布后由 GitHub Pages 提供访问。
 
-**If you like this project, please give it a star ⭐️**
+## 日常更新
 
-PRISM stands for **P**ortfolio & **R**esearch **I**nterface **S**ite **M**aker. It is a modern, configurable, and high-performance personal website template built with Next.js, Tailwind CSS, and TypeScript. It is designed for researchers, developers, and academics to showcase their work, publications, and portfolio with ease.
+| 要改什么 | 编辑位置 |
+| --- | --- |
+| 头像、姓名、联系方式、研究、教育、个人介绍 | [content/bio.md](content/bio.md) |
+| Terminal News 和动态归档 | [content/news.md](content/news.md) |
+| 中文首页和动态 | [content_zh](content_zh/) |
+| 论文及首页精选 | [content/publications.bib](content/publications.bib) |
+| 教学、获奖、服务和简历 | [teaching.md](content/teaching.md)、[awards.md](content/awards.md)、[services.md](content/services.md)、[cv.md](content/cv.md) |
+| 笔记、相册 | [content/notes](content/notes/) 和 [content/gallery](content/gallery/) |
 
-Feel free to customize your own version of PRISM with coding agents.
+正文直接使用 Markdown。文件顶部两行 `+++` 之间放标题等信息。开始写新页面可以参考[示例](content/README.md#新增页面)。
 
-![PRISM Preview](screenshot.png)
+## 本地预览与发布
 
-## ✨ Features
+使用 Node.js 22，在仓库根目录执行以下命令。
 
-*   **📄 Configuration-Driven**: Manage your entire site's content using simple `TOML`, `Markdown`, and `BibTeX` files in the `content/` directory. No code changes required for content updates!
-*   **📚 BibTeX Support**: Directly render your publications from a `.bib` file. Includes search, filtering (Year, Type), and automatic citation generation.
-*   **🎨 Modern Design**: Clean, responsive UI with a beautiful serif/sans-serif typography pairing, smooth animations (Framer Motion), and Dark Mode support.
-*   **⚡️ High Performance**: Built on Next.js 20 with Turbopack. Static export ensures blazing fast load times and easy deployment.
-*   **🔍 SEO Optimized**: Dynamic metadata generation for every page.
-*   **🧩 Dynamic Routing**: Easily add new pages by simply creating a config file.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-*   Node.js 22 or later
-    *   **Important**: Please download and install Node.js manually from [https://nodejs.org/en/download](https://nodejs.org/en/download).
-    *   Better not to use the pre-installed version on your system, as it may be outdated or incompatible.
-*   npm, pnpm, or yarn
-
-### Installation
-
-1.  **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/xyjoey/PRISM.git
-    cd PRISM
-    ```
-
-2.  **Install dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3.  **Run the development server:**
-
-    ```bash
-    npm run dev
-    ```
-
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## 🛠️ Configuration
-
-All content lives in the `content/` directory.
-
-### 1. Global Site Config (`content/config.toml`)
-Configure your site title, author details, social links, and navigation menu here.
-
-```toml
-[site]
-title = "Your Name"
-description = "Personal website of Your Name"
-url = "https://your-website.com"
-
-[author]
-name = "Your Name"
-title = "PhD Student / Researcher"
-# ...
-
-[features]
-enable_likes = true
+```sh
+npm ci
+npm run dev
 ```
 
-### 2. Homepage (`content/about.toml`)
-Customize the "About" section, "News", and "Selected Publications" on the homepage.
+打开 [本机预览](http://localhost:3000/)。编辑 Markdown 后刷新对应页面。要检查最终导出效果，先停掉开发服务器，再运行以下命令。
 
-### 3. Publications (`content/publications.bib`)
-Export your publications from Google Scholar, Zotero, or Mendeley to `content/publications.bib`. PRISM automatically parses this file to generate your Publications page. Customize the display of publications by changing `selected`, `preview` and `description` keys in the bib file. 
-
-Publication titles support a subset of BibTeX inline formatting commands, including `\textit{}`, `\emph{}`, `\textbf{}`, `\textsc{}`, `\textsuperscript{}` and `\textsubscript{}`.
-
-### 4. Adding New Pages
-To add a new page (e.g., "Projects"), create a TOML file in `content/` (e.g., `content/projects.toml`) and add it to the `navigation` list in `content/config.toml`.
-
-Supported page types:
-*   `text`: Renders Markdown content (Great for CVs, Bio).
-*   `card`: Renders a list of cards (Great for Projects, Awards). Content of each card item supports Markdown.
-*   `publication`: Renders the full publications list with filters.
-
-### 5. I18N Support (`content_<locale>/`)
-PRISM now supports i18n, i.e., multi-language.
-
-*   Default language lives in `content/`.
-*   Additional languages live in `content_<locale>/` (for example: `content_zh/`, `content_en/`).
-*   Keep the same filenames across directories. Example:
-    *   `content/cv.md` (default)
-    *   `content_zh/cv.md`
-*   If a localized file is missing, PRISM automatically falls back to the default `content/` version.
-
-Configure language behavior in `content/config.toml`:
-
-## 📦 Deployment
-
-PRISM is optimized for static deployment.
-
-```bash
+```sh
+npm run lint
 npm run build
+npm run check
+npm start
 ```
 
-This generates a static `out/` directory that can be hosted anywhere.
+`npm start` 通过 Python 3 在本机提供 `out/` 预览。推送源码到 `main` 后，[GitHub Actions](.github/workflows/deploy.yml) 自动安装依赖、构建、检查站内链接与内容，成功后发布 `out/`。自定义域名保存在 [public/CNAME](public/CNAME)，生成目录不用提交。
 
-👉 **[Read the full Deployment Guide](docs/deployment.md)** for instructions on deploying to **GitHub Pages** and **Cloudflare Pages**.
+## 调整设计
 
-## 📂 Project Structure
+- [首页](src/app/page.tsx) 按顺序组合个人资料、简介、动态和精选论文。调整顺序时直接移动对应组件。
+- [首页组件](src/components/home/) 负责各区域的外观与交互。终端在 `News.tsx` 和 `News.module.css`，个人资料在 `Profile.tsx` 和 `home.css`。
+- [全站样式](src/app/globals.css) 管理颜色、字体和布局宽度。[导航与页脚](src/components/layout/) 管理跨页面元素。
+- [内容读取](src/lib/content.ts) 和 [笔记与照片](src/lib/postContent.ts) 只在服务端运行。[偏好](src/lib/preferences.tsx) 管理主题和语言，[界面文案](src/lib/i18n/messages.ts) 提供中英文字段。
 
-```
-PRISM/
-├── content/              # All user-editable content (TOML, BibTeX, MD)
-├── public/               # Static assets (images, papers)
-├── src/
-│   ├── app/              # Next.js App Router
-│   ├── components/       # React components
-│   ├── lib/              # Utility functions (parsers, config loaders)
-│   └── types/            # TypeScript definitions
-├── next.config.ts        # Next.js configuration
-└── tailwind.config.ts    # Tailwind CSS configuration
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+原始代码的版权声明保留在 [MIT 许可证](LICENSE)。字体许可证见 [public/fonts](public/fonts/)。

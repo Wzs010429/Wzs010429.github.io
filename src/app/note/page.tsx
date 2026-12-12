@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowUpRight, FileCode2 } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import { getNotes } from '@/lib/collections';
 import { Localized } from '@/lib/preferences';
@@ -18,16 +18,15 @@ export default function NoteIndexPage() {
         {notes.map(({ slug, date, title, summary }) => (
           <li key={slug}>
             <Link href={`/note/${slug}`} className={styles.note}>
-              <FileText aria-hidden="true" className={styles.file} size={22} />
-              <div>
-                <div className={styles.meta}>
-                  <span>{slug}.md</span>
-                  {date && <time dateTime={date}>{date}</time>}
-                </div>
-                <h2>{title}</h2>
-                {summary && <p>{summary}</p>}
+              <div className={styles.toolbar}>
+                <span><FileCode2 size={16} aria-hidden="true" />{slug}.md</span>
+                <span><Localized en="Read note" zh="阅读笔记" /><ArrowUpRight size={16} aria-hidden="true" /></span>
               </div>
-              <ArrowUpRight aria-hidden="true" />
+              <div className={styles.fields}>
+                <div><span aria-hidden="true">title</span><h2>{title}</h2></div>
+                {date && <div><span aria-hidden="true">date</span><time dateTime={date}>{date}</time></div>}
+                {summary && <div><span aria-hidden="true">summary</span><p>{summary}</p></div>}
+              </div>
             </Link>
           </li>
         ))}

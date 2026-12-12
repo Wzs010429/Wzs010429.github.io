@@ -1,8 +1,16 @@
 // Optional tags live in Markdown comments so existing untagged bullets still work.
 const metadata = /[ \t]*<!--[ \t]*([a-z]+)[ \t]*\|[ \t]*([a-z]+)[ \t]*\|[ \t]*([^<>\r\n]+?)[ \t]*-->[ \t]*$/;
 
-export function archiveMarkdown(source: string) {
-  return source.split('\n').map(line => line.replace(metadata, '')).join('\n');
+const categoryNames: Record<string, string> = { paper: '论文', award: '奖项', academic: '学业', travel: '访问', service: '服务', news: '动态' };
+
+export function archiveMarkdown(source: string, locale: 'en' | 'zh') {
+  return source.split('\n').map(line => {
+    const category = line.match(metadata)?.[1];
+    if (!category) return line;
+    const label = locale === 'zh' ? categoryNames[category] ?? category : category;
+    // Show the terminal's event type in the archive and keep the original inline links.
+    return line.replace(metadata, '').replace(/^(-\s+\*\*\d{4}-\d{2}\*\*\s+)(?:(?:🎉|📍|🤗)\s*)?/u, '$1`' + label + '` ');
+  }).join('\n');
 }
 
 export type NewsItem = { date: string; content: string };

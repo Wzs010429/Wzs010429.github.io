@@ -6,7 +6,7 @@ import { archiveMarkdown } from '@/lib/news';
 import Markdown from '@/components/Markdown';
 import PageShell from '@/components/layout/PageShell';
 import SectionNav from './SectionNav';
-import { sectionsFor, records } from './records';
+import { sectionsFor, records, groupRecords } from './records';
 import styles from './document.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +33,7 @@ function page(slug: string, locale: 'en' | 'zh' = 'en') {
 
   if (slug === 'news') {
     const seen = new Set<string>();
-    body = archiveMarkdown(content).replace(/^-\s+\*\*(\d{4})-\d{2}\*\*/gm, (item, year) => {
+    body = archiveMarkdown(content, locale).replace(/^-\s+\*\*(\d{4})-\d{2}\*\*/gm, (item, year) => {
       if (seen.has(year)) return item;
       seen.add(year);
       return '\n## ' + year + '\n\n' + item;
@@ -73,7 +73,7 @@ function Document({ slug, source, lang }: { slug: string; source: ReturnType<typ
     <div className={indexed ? styles.columns : undefined}>
       {indexed && <SectionNav sections={sections} />}
       <article className={styles.document} data-page={slug} lang={lang}>
-        <Markdown components={records(slug, sections)}>{body}</Markdown>
+        <Markdown components={records(slug, sections)} rehypePlugins={groupRecords(slug)}>{body}</Markdown>
       </article>
     </div>
   );

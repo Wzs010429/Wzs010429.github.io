@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ChevronRight, Terminal } from 'lucide-react';
 import { Localized } from '@/lib/preferences';
+import Blueprint from './Blueprint';
 import styles from './PageShell.module.css';
 
 type Label = string | { en: string; zh: string };
@@ -24,7 +25,7 @@ export default function PageShell({ path, title, description, aside, narrow, chi
   return (
     <div className={styles.shell}>
       <div className={'site-width ' + styles.inner} data-narrow={narrow || undefined}>
-        <header className={styles.head}>
+        <header className={styles.head} data-detail={segments.length > 1 || undefined}>
           <div className={styles.path}>
             <Link href="/" aria-label="Home"><Terminal size={16} />wzs<span>@</span>auckland</Link>
             <ChevronRight size={14} />
@@ -35,11 +36,10 @@ export default function PageShell({ path, title, description, aside, narrow, chi
                 : <b>{item}</b>}</span>
             ))}
           </div>
-          <div className={styles.row}>
-            <h1>{label(title)}</h1>
-            {aside && <div className={styles.aside}>{aside}</div>}
-          </div>
+          <h1>{label(title)}</h1>
           {description && <p>{label(description)}</p>}
+          {aside && <div className={styles.aside}>{aside}</div>}
+          <Blueprint page={segments[0]} />
         </header>
         {children}
       </div>

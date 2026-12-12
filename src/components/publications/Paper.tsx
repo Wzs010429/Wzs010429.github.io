@@ -135,6 +135,7 @@ export default function Paper({ pub, featured, embedded, open, toggle }: Props) 
   const [showAbstract, setShowAbstract] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const href = pub.url || pub.pdfUrl || (pub.doi && 'https://doi.org/' + pub.doi);
+  const catalog = !featured && !embedded;
   const first = pub.authors[0]?.isHighlighted;
   const status = pub.status === 'published' && pub.shortVenue !== 'arXiv';
   const Heading = embedded ? 'h4' : 'h3';
@@ -151,15 +152,28 @@ export default function Paper({ pub, featured, embedded, open, toggle }: Props) 
     <>
       <article className={featured ? s.card : s.row} data-paper={pub.id} data-open={open || undefined}>
         {featured && <Figure pub={pub} />}
+        {catalog && (pub.preview ? <Figure pub={pub} /> : (
+          <div className={s.folio}>
+            <FileText size={36} strokeWidth={1.15} aria-hidden />
+            {pub.shortVenue === 'arXiv' ? (zh ? '预印本' : 'Preprint')
+              : pub.type === 'journal' ? (zh ? '期刊' : 'Journal') : (zh ? '会议论文' : 'Conference')}
+          </div>
+        ))}
         <div className={s.info}>
           {featured && venue}
+          {catalog && (
+            <div className={s.imprint}>
+              <span>{pub.shortVenue} {pub.year}</span>
+              {first && <span>{zh ? '第一作者' : 'First author'}</span>}
+            </div>
+          )}
           <Heading className={s.title}>
             {href ? <a href={href} target="_blank" rel="noreferrer">{title}</a> : title}
           </Heading>
           {!embedded && <Authors pub={pub} />}
           <div className={s.meta}>
-            {!featured && venue}
-            {first && <span className={s.first}>{zh ? '第一作者' : 'First Author'}</span>}
+            {embedded && venue}
+            {!catalog && first && <span className={s.first}>{zh ? '第一作者' : 'First Author'}</span>}
             {status && <span className={s.status}>{zh ? '已发表' : 'Published'}</span>}
             <button type="button" className={s.more} aria-expanded={open} aria-controls={id}
               onClick={() => { setLoaded(true); toggle(); }}>
@@ -173,7 +187,7 @@ export default function Paper({ pub, featured, embedded, open, toggle }: Props) 
         <div>
           {(loaded || open) && (
             <div className={s.details}>
-              {!featured && pub.preview && <Figure pub={pub} />}
+              {embedded && pub.preview && <Figure pub={pub} />}
               <div className={s.detailText}>
                 {embedded && <Authors pub={pub} />}
                 <div className={s.actions}>

@@ -1,0 +1,73 @@
+.matrix {
+  min-width: 0;
+  overflow-x: auto;
+  container-type: inline-size;
+  margin-block: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.matrix table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 500 14px/1.4 var(--font-mono);
+  color: var(--foreground);
+}
+
+.matrix tr > :is(th, td) {
+  min-width: 50px;
+  padding: 9px 6px;
+  border: 0;
+  text-align: center;
+  vertical-align: middle;
+  background: transparent;
+}
+
+.matrix tr > th:first-child {
+  width: 34%;
+  min-width: 95px;
+  text-align: left;
+  padding-left: 16px;
+  font-weight: 500;
+}
+
+.matrix tr > * + :is(th,td) { border-left: 1px solid var(--line); }
+.matrix tbody tr > * { border-top: 1px solid var(--line); }
+.matrix thead tr > th {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--accent) 5%, var(--panel));
+  font: 600 12px/1.5 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.matrix tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.matrix tbody tr:hover th { color: var(--accent); }
+.lamp {
+  display: inline-block;
+  vertical-align: middle;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.months {
+  display: block;
+  margin-top: 4px;
+  word-spacing: .25em;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@container (max-width: 520px) {
+  .matrix table { font-size: 12px; }
+  .matrix tr > :is(th, td) { padding: 8px 3px; }
+  .matrix tr > th:first-child { padding-left: 8px; }
+  .matrix thead tr > th { font-size: 11px; letter-spacing: .02em; }
+  .months { font-size: 11px; word-spacing: 100cqi; }
+}

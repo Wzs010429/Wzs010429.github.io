@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, FileText } from 'lucide-react';
+import { ArrowLeft, FileCode2 } from 'lucide-react';
 import PageShell from '@/components/layout/PageShell';
 import Markdown from '@/components/Markdown';
 import { getNote, getNoteAssetPath, getNotes } from '@/lib/collections';
@@ -35,11 +35,13 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       narrow
     >
       <article className={styles.reader}>
-        <div className={styles.meta}>
-          <span><FileText size={16} aria-hidden="true" />{slug}.md</span>
+        <div className={styles.toolbar}>
+          <span><FileCode2 size={16} aria-hidden="true" />{slug}.md</span>
           {note.date && <time dateTime={note.date}>{note.date}</time>}
         </div>
-        <Markdown technical asset={file => getNoteAssetPath(slug, file)}>{note.content}</Markdown>
+        <div className={styles.body}>
+          <Markdown technical asset={file => getNoteAssetPath(slug, file)}>{note.content}</Markdown>
+        </div>
       </article>
     </PageShell>
   );

@@ -20,20 +20,22 @@ export default function GalleryPage() {
           const previews = [...new Set([cover, highlight, ...images].filter((src): src is string => !!src))].slice(0, 3);
           return (
             <Link key={slug} href={`/gallery/${slug}`} className={styles.collection}>
-              <div className={styles.previews}>
-                {previews.map(src => (
-                  <span key={src}><Image src={src} alt="" fill sizes="(max-width: 720px) 66vw, 350px" /></span>
-                ))}
-                {!previews.length && <Camera aria-hidden="true" />}
-              </div>
               <div className={styles.meta}>
                 {date && <time dateTime={date}>{date}</time>}
                 <span><Images size={15} aria-hidden="true" />
                   <Localized en={`${images.length} ${images.length === 1 ? 'photo' : 'photos'}`} zh={`${images.length} 张照片`} />
                 </span>
               </div>
-              <h2>{title}<ArrowUpRight aria-hidden="true" /></h2>
-              {description && <p>{description}</p>}
+              <div className={styles.previews}>
+                {previews.map(src => (
+                  <span key={src}><Image src={src} alt="" fill sizes="(max-width: 720px) 66vw, 350px" /></span>
+                ))}
+                {!previews.length && <Camera aria-hidden="true" />}
+              </div>
+              <div className={styles.caption}>
+                <h2>{title}<ArrowUpRight size={20} aria-hidden="true" /></h2>
+                {description && <p>{description}</p>}
+              </div>
             </Link>
           );
         })}

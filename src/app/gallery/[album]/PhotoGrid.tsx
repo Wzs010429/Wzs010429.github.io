@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Images, LayoutGrid, Rows2, X } from 'lucide-react';
 import { Localized, usePreferences } from '@/lib/preferences';
 import type { GalleryAlbum } from '@/lib/collections';
 import styles from './photos.module.css';
@@ -14,6 +14,7 @@ export default function PhotoGrid({ images, title, date }: Pick<GalleryAlbum, 'i
   const trigger = useRef<HTMLButtonElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(0);
+  const [large, setLarge] = useState(false);
   const count = images.length;
 
   if (!count) return <Localized en="No photos yet." zh="还没有照片。" />;
@@ -29,8 +30,18 @@ export default function PhotoGrid({ images, title, date }: Pick<GalleryAlbum, 'i
           <Localized en={`${count} ${count === 1 ? 'photo' : 'photos'}`} zh={`${count} 张照片`} />
         </span>
         {date && <time dateTime={date}>{date}</time>}
+        {count > 1 && (
+          <div className={styles.layout} role="group" aria-label={zh ? '照片布局' : 'Photo layout'}>
+            <button type="button" aria-pressed={!large} aria-label={zh ? '网格' : 'Grid view'} onClick={() => setLarge(false)}>
+              <LayoutGrid size={17} aria-hidden="true" />
+            </button>
+            <button type="button" aria-pressed={large} aria-label={zh ? '单列大图' : 'Large photos'} onClick={() => setLarge(true)}>
+              <Rows2 size={17} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
-      <div className={styles.grid}>
+      <div className={styles.grid} data-large={large || undefined}>
         {images.map((src, i) => (
           <button key={src} type="button" aria-haspopup="dialog"
             aria-label={zh ? `放大第 ${i + 1} 张照片` : `Enlarge photo ${i + 1}`}
@@ -39,7 +50,8 @@ export default function PhotoGrid({ images, title, date }: Pick<GalleryAlbum, 'i
               setIndex(i);
               dialog.current?.showModal();
             }}>
-            <Image src={src} alt={`${title} · ${i + 1}`} fill sizes="(max-width: 720px) 100vw, 530px" />
+            <Image src={src} alt={`${title} · ${i + 1}`} fill sizes={large ? '100vw' : '(max-width: 720px) 100vw, 530px'} />
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <Expand size={18} aria-hidden="true" />
           </button>
         ))}

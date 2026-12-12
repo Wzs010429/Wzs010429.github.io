@@ -1,3 +1,23 @@
+.layout {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+}
+.layout button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  color: var(--muted);
+  border-radius: 4px;
+}
+.layout button:hover { color: var(--accent); }
+.layout button[aria-pressed=true] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  box-shadow: inset 0 -2px var(--accent);
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -10,21 +30,32 @@
   width: 100%;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
   background: var(--panel);
 }
 /* An odd album ends in a row of three instead of a single orphan. */
 @media (min-width: 651px) {
-  .grid:has(> :last-child:nth-child(odd)) button:nth-last-child(-n+3):not(:only-child) { grid-column: span 2; }
+  .grid:not([data-large]):has(> :last-child:nth-child(odd)) button:nth-last-child(-n+3):not(:only-child) { grid-column: span 2; }
 }
 .grid button img { object-fit: cover; transition: transform .35s ease-out; }
+.grid button span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4px 9px;
+  background: var(--panel);
+  color: var(--warm);
+  font: 500 12px/1.5 var(--font-mono);
+  border-bottom-right-radius: 4px;
+}
 .grid button svg {
   position: absolute;
   bottom: 12px;
   right: 12px;
   box-sizing: content-box;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #090d13bc;
   color: white;
   opacity: 0;
@@ -32,7 +63,7 @@
   transition: opacity .2s, transform .2s;
 }
 .grid button:is(:hover, :focus-visible) svg { opacity: 1; transform: none; }
-.grid button:is(:hover, :focus-visible) img { transform: scale(1.035); }
+.grid:not([data-large]) button:is(:hover, :focus-visible) img { transform: scale(1.035); }
 
 :global(body):has(.viewer[open]) { overflow: hidden; }
 .viewer {
@@ -76,7 +107,7 @@
   height: 44px;
   background: #ffffff12;
   border: 1px solid #ffffff30;
-  border-radius: 50%;
+  border-radius: 5px;
 }
 .viewer button:hover { background: #ffffff25; }
 .viewer button:focus-visible { outline-color: #86e9ec; }
@@ -88,7 +119,7 @@
 
 @media (max-width: 650px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid button { grid-column: span 1; border-radius: 8px; }
+  .grid button { grid-column: span 1; }
   .grid:has(> :last-child:nth-child(odd)) button:first-child { grid-column: 1 / -1; }
   .viewer { width: calc(100vw - 32px); }
   .viewer[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 44px minmax(0, 1fr) auto; }
@@ -96,8 +127,13 @@
   .previous { grid-area: 3 / 1; }
   .viewer .next { grid-area: 3 / 2; margin-left: 0; }
 }
-.grid button:only-child { grid-column: 1 / -1; }
+.grid[data-large] button, .grid button:only-child { grid-column: 1 / -1; }
+.grid[data-large] button img { object-fit: contain; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .grid[data-large] { animation: focusPhoto .26s ease-out; }
+  .grid:not([data-large]) button { animation: focusPhoto .26s ease-out; }
+}
 @media (prefers-reduced-motion: reduce) {
   .stage img { animation: none; }
-  .grid button:is(:hover, :focus-visible) img { transform: none; }
+  .grid:not([data-large]) button:is(:hover, :focus-visible) img { transform: none; }
 }

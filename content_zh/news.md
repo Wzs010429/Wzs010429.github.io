@@ -1,5 +1,6 @@
 +++
 title = "全部动态"
+description = "全部科研动态。"
 heading = "近期动态"
 +++
 

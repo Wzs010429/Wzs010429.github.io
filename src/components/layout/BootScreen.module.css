@@ -1,0 +1,200 @@
+/* The boot screen is always dark, whatever the site theme: it is the machine before the page. */
+.boot {
+  --b-bg: #05080d;
+  --b-fg: #dce8f5;
+  --b-dim: #5f7286;
+  --b-accent: #59dfea;
+  --b-light: #9deef4;
+  --b-lilac: #c0adff;
+  --b-warm: #ffbd83;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(89 223 234 / 7%), transparent 55%),
+    radial-gradient(circle, rgb(108 204 221 / 9%) .8px, transparent 1px) center / 14px 14px,
+    var(--b-bg);
+  color: var(--b-fg);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .7s cubic-bezier(.76, 0, .24, 1);
+}
+:global(html[data-boot="run"]) .boot { display: flex; animation: failsafe 0s 9s forwards; }
+
+/* CRT scanlines and a faint flicker. */
+.boot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 22%) 2px 3px);
+  animation: flicker 3.2s steps(1) infinite;
+}
+
+/* A bright line rides the wipe edge on exit. */
+.boot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--b-accent), var(--b-lilac), transparent);
+  box-shadow: 0 0 18px 2px rgb(89 223 234 / 55%);
+  opacity: 0;
+}
+.boot[data-phase="exit"] { clip-path: inset(0 0 100% 0); }
+.boot[data-phase="exit"]::after { opacity: 1; animation: rise .7s cubic-bezier(.76, 0, .24, 1) forwards; }
+
+.scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--b-accent) 30%, var(--b-lilac) 60%, var(--b-warm) 80%, transparent);
+  background-size: 200% 100%;
+  animation: sweep 1.6s linear infinite;
+}
+
+.panel {
+  position: relative;
+  width: min(640px, 100%);
+  transition: transform .7s cubic-bezier(.76, 0, .24, 1), opacity .5s;
+}
+.boot[data-phase="exit"] .panel { transform: translateY(-28px) scale(.98); opacity: 0; }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--b-dim);
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.rule {
+  height: 1px;
+  margin: 8px 0 14px;
+  background: linear-gradient(90deg, var(--b-accent), rgb(89 223 234 / 15%) 70%, transparent);
+  transform-origin: left;
+  animation: draw .5s .1s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.log { transition: opacity .35s, filter .35s, transform .35s; }
+.log p { margin: 0; white-space: pre; overflow: hidden; }
+.boot[data-phase="brand"] .log,
+.boot[data-phase="exit"] .log { opacity: .18; filter: blur(2px); transform: scale(.985); }
+
+.prompt { color: var(--b-accent); }
+.dim { color: var(--b-dim); }
+
+.line {
+  display: flex;
+  gap: 10px;
+  animation: enter .22s ease-out both;
+}
+.ok { color: var(--b-accent); flex: none; }
+.text { flex: none; }
+.leader {
+  flex: 1;
+  min-width: 12px;
+  margin-bottom: .45em;
+  border-bottom: 1px dotted rgb(95 114 134 / 55%);
+}
+.value { flex: none; color: var(--b-light); }
+.bar { color: var(--b-accent); letter-spacing: -.04em; }
+.ready .text { color: var(--b-fg); }
+.readyTag { color: var(--b-warm); flex: none; text-shadow: 0 0 10px rgb(255 189 131 / 45%); }
+
+.caret {
+  color: var(--b-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Brand: the monogram arrives with a short chromatic glitch over the dimmed log. */
+.brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.boot[data-phase="brand"] .brand,
+.boot[data-phase="exit"] .brand { opacity: 1; }
+.mark {
+  position: relative;
+  font-size: clamp(56px, 11vw, 92px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--b-fg);
+  text-shadow: 0 0 28px rgb(89 223 234 / 45%);
+}
+.mark::before,
+.mark::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.mark::before { color: var(--b-accent); }
+.mark::after { color: var(--b-lilac); }
+.boot[data-phase="brand"] .mark::before { animation: glitch-a .5s steps(2) both; }
+.boot[data-phase="brand"] .mark::after { animation: glitch-b .5s steps(2) both; }
+.boot[data-phase="brand"] .mark { animation: settle .5s cubic-bezier(.2, .8, .2, 1) both; }
+.name {
+  font-size: 13px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--b-dim);
+}
+.name span { letter-spacing: .1em; color: var(--b-light); }
+
+.hint {
+  position: absolute;
+  bottom: 22px;
+  margin: 0;
+  color: var(--b-dim);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: enter .4s 1.2s both;
+}
+
+@media (max-width: 560px) {
+  .boot { font-size: 11.5px; }
+  .leader { display: none; }
+  .line { flex-wrap: wrap; column-gap: 8px; }
+}
+
+@keyframes sweep { to { background-position: -200% 0; } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes enter { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 48% { opacity: .82; } 50% { opacity: 1; } 91% { opacity: .9; } }
+@keyframes rise { from { bottom: 0; } to { bottom: 100%; } }
+@keyframes settle { from { opacity: 0; transform: scale(1.12); filter: blur(6px); } }
+@keyframes glitch-a {
+  0% { opacity: .9; transform: translate(-6px, 2px); clip-path: inset(10% 0 55% 0); }
+  50% { opacity: .9; transform: translate(4px, -2px); clip-path: inset(60% 0 8% 0); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes glitch-b {
+  0% { opacity: .9; transform: translate(6px, -1px); clip-path: inset(48% 0 20% 0); }
+  50% { opacity: .9; transform: translate(-4px, 2px); clip-path: inset(5% 0 70% 0); }
+  100% { opacity: 0; transform: none; }
+}
+/* If scripts never run, do not trap the visitor behind the boot screen. */
+@keyframes failsafe { to { visibility: hidden; } }

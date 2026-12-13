@@ -72,6 +72,18 @@ export interface PageInfo {
   nav_order?: number;
   nav_zh?: string;
   action_links?: { href: string; label: string }[];
+  // Chinese labels for a page that has no full translation in content_zh: headings and repeated
+  // labels are swapped, the entries themselves stay in English.
+  zh?: { title?: string; description?: string; terms?: Record<string, string> };
+}
+
+// Replace whole terms only, longest first, so "Guest Lectures" wins over "Guest Lecture".
+export function applyTerms(text: string, terms: Record<string, string> = {}) {
+  const keys = Object.keys(terms).sort((a, b) => b.length - a.length);
+  if (!keys.length) return text;
+  const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp('(?<![\\p{L}\\p{N}])(?:' + keys.map(escape).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
+  return text.replace(pattern, match => terms[match]);
 }
 
 export function pageSlugs() {

@@ -3,6 +3,10 @@ title = "Awards"
 description = "Honors and awards I have received."
 nav_order = 2
 nav_zh = "获奖"
+
+[zh]
+title = "获奖"
+description = "我获得的荣誉与奖项。"
 +++
 
 ### The Computer Science Graduate Student Travel (CSGST) Award

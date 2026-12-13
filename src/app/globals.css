@@ -212,3 +212,19 @@ html { scroll-padding-top: calc(var(--nav-height) + 20px); }
     mix-blend-mode: normal;
   }
 }
+
+/* Custom pointer (components/layout/Cursor.tsx). The native cursor returns over text fields. */
+.cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9990;
+  pointer-events: none;
+}
+html[data-cursor="custom"],
+html[data-cursor="custom"] * { cursor: none !important; }
+@media print { .cursor-canvas { display: none; } }
+
+/* Lock scrolling while the boot screen (components/layout/BootScreen.tsx) plays. */
+html[data-boot="run"] { overflow: hidden; }

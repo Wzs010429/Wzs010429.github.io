@@ -2,10 +2,11 @@ import type { Element } from 'hast';
 import type { ReactNode } from 'react';
 import styles from './ReviewMatrix.module.css';
 
-const month = /^(January|February|March|April|May|June|July|August|September|October|November|December)$/;
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const month = new RegExp('^(' + months.join('|') + ')$');
 
 // Only replace a complete list of plain "year: venue; venue (months)" records.
-export default function reviewMatrix(node?: Element): ReactNode {
+export default function reviewMatrix(node?: Element, locale: 'en' | 'zh' = 'en'): ReactNode {
   if (node?.tagName !== 'ul') return null;
 
   const years = new Set<string>();
@@ -37,12 +38,14 @@ export default function reviewMatrix(node?: Element): ReactNode {
   if (!years.size) return null;
 
   const columns = [...years];
+  const zh = locale === 'zh';
+  const short = (value: string) => zh ? (months.indexOf(value) + 1) + '月' : value.slice(0, 3);
   return (
     <div className={styles.matrix}>
-      <table aria-label="Conference reviewing by year" style={{ minWidth: columns.length * 76 }}>
+      <table aria-label={zh ? '各年份会议审稿' : 'Conference reviewing by year'} style={{ minWidth: columns.length * 76 }}>
         <thead>
           <tr>
-            <th scope="col">Conference</th>
+            <th scope="col">{zh ? '会议' : 'Conference'}</th>
             {columns.map(year => <th key={year} scope="col">{year}</th>)}
           </tr>
         </thead>
@@ -51,15 +54,18 @@ export default function reviewMatrix(node?: Element): ReactNode {
             <tr key={name}>
               <th scope="row">{name}</th>
               {columns.map(year => {
-                const months = row.get(year);
+                const done = row.get(year);
                 return (
                   <td key={year}>
-                    {months && <>
+                    {done && <>
                       <span className={styles.lamp} aria-hidden="true" />
-                      <span className="sr-only">Reviewed{months.length > 0 && ' in ' + months.join(', ')}</span>
-                      {months.length > 0 && (
-                        <span className={styles.months} aria-hidden="true" title={months.join(', ')}>
-                          {months.map(value => value.slice(0, 3)).join(' ')}
+                      <span className="sr-only">
+                        {zh ? '已审稿' + (done.length ? '（' + done.map(short).join('、') + '）' : '')
+                          : 'Reviewed' + (done.length ? ' in ' + done.join(', ') : '')}
+                      </span>
+                      {done.length > 0 && (
+                        <span className={styles.months} aria-hidden="true" title={done.map(zh ? short : String).join(zh ? '、' : ', ')}>
+                          {done.map(short).join(' ')}
                         </span>
                       )}
                     </>}

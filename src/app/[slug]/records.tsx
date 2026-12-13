@@ -64,7 +64,7 @@ function awardIcon(title: string) {
   return Award;
 }
 
-export function records(slug: string, sections: ReturnType<typeof sectionsFor>): Components {
+export function records(slug: string, sections: ReturnType<typeof sectionsFor>, locale: 'en' | 'zh' = 'en'): Components {
   return {
     article({ node, children }) {
       if (slug !== 'teaching') return <article>{children}</article>;
@@ -88,7 +88,7 @@ export function records(slug: string, sections: ReturnType<typeof sectionsFor>):
       return <section>{children}</section>;
     },
     ul({ node, children, className }) {
-      const matrix = slug === 'services' && reviewMatrix(node);
+      const matrix = slug === 'services' && reviewMatrix(node, locale);
       return matrix || <ul className={className}>{children}</ul>;
     },
     h2({ children, node }) {
@@ -109,7 +109,7 @@ export function records(slug: string, sections: ReturnType<typeof sectionsFor>):
       const first = node?.children[0];
       if (first?.type === 'element' && first.tagName === 'strong' && node?.children.length === 2 && typeof rest === 'string') {
         if (slug === 'cv') {
-          const entry = rest.match(/^,?\s*(.*?)\s*,?\s+(\d{4}(?:\.\d+)?\s*[-–—]\s*.+)$/);
+          const entry = rest.match(/^[,，]?\s*(.*?)(?:\s*[,，]\s*|\s+)(\d{4}(?:\.\d+)?\s*[-–—]\s*.+)$/);
           if (entry) return (
             <p className={styles.appointment}>
               {lead}<span className={styles.period}>{entry[2]}</span>
@@ -129,7 +129,7 @@ export function records(slug: string, sections: ReturnType<typeof sectionsFor>):
     },
     li({ children, className }) {
       if ((slug === 'services' || slug === 'cv') && typeof children === 'string') {
-        const line = children.match(/^([^:]+):\s+(.+)$/);
+        const line = children.match(/^([^:：]+)(?::\s+|：\s*)(.+)$/);
         if (line) return <li className={styles.field}><span>{line[1]}</span>{line[2]}</li>;
       }
       return <li className={className}>{children}</li>;

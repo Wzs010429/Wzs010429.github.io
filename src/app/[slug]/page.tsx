@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, Download } from 'lucide-react';
-import { hasTranslation, pageSlugs, readMarkdown, type PageInfo } from '@/lib/content';
+import { applyTerms, hasTranslation, pageSlugs, readMarkdown, type PageInfo } from '@/lib/content';
 import { Localized } from '@/lib/preferences';
 import { archiveMarkdown } from '@/lib/news';
 import Markdown from '@/components/Markdown';
@@ -40,6 +40,8 @@ function page(slug: string, locale: 'en' | 'zh' = 'en') {
     });
   }
 
+  if (locale === 'zh' && !hasTranslation(slug + '.md')) body = applyTerms(body, data.zh?.terms);
+
   const sections = sectionsFor(body);
   return { data, body, links, sections };
 }
@@ -73,7 +75,7 @@ function Document({ slug, source, lang }: { slug: string; source: ReturnType<typ
     <div className={indexed ? styles.columns : undefined}>
       {indexed && <SectionNav sections={sections} />}
       <article className={styles.document} data-page={slug} lang={lang}>
-        <Markdown components={records(slug, sections)} rehypePlugins={groupRecords(slug)}>{body}</Markdown>
+        <Markdown components={records(slug, sections, lang === 'zh' ? 'zh' : 'en')} rehypePlugins={groupRecords(slug)}>{body}</Markdown>
       </article>
     </div>
   );
@@ -82,15 +84,18 @@ function Document({ slug, source, lang }: { slug: string; source: ReturnType<typ
 export default async function MarkdownPage({ params }: Props) {
   const { slug } = await params;
   const en = page(slug);
-  const zh = hasTranslation(slug + '.md') ? page(slug, 'zh') : undefined;
+  const translated = hasTranslation(slug + '.md');
+  const zh = translated || en.data.zh ? page(slug, 'zh') : undefined;
   const title = en.data.title || slug;
+  const zhTitle = (translated && zh?.data.title) || en.data.zh?.title || en.data.nav_zh || title;
+  const zhDescription = (translated && zh?.data.description) || en.data.zh?.description;
   const hasLinks = en.links.length || zh?.links.length;
 
   return (
     <PageShell
       path={slug}
-      title={{ en: title, zh: zh?.data.title || en.data.nav_zh || title }}
-      description={zh?.data.description ? { en: en.data.description || '', zh: zh.data.description } : en.data.description}
+      title={{ en: title, zh: zhTitle }}
+      description={zhDescription ? { en: en.data.description || '', zh: zhDescription } : en.data.description}
       narrow={en.sections.length < 2 && (zh?.sections.length ?? 0) < 2}
       aside={hasLinks ? <Localized en={<Actions links={en.links} />} zh={<Actions links={zh?.links || en.links} />} /> : undefined}
     >

@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
+import Cursor from '@/components/layout/Cursor';
+import BootScreen from '@/components/layout/BootScreen';
+import { getGalleryAlbums } from '@/lib/collections';
 import { PreferencesProvider } from '@/lib/preferences';
-import { readBios, menuPages } from '@/lib/content';
+import { readBios, menuPages, publications } from '@/lib/content';
 
 function identity() {
   const { en, zh } = readBios();
@@ -38,6 +41,10 @@ const bootstrap = `
     const dark = theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : theme === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
     root.classList.add(root.dataset.theme);
+    // Play the boot screen once per browser session, and never for visitors who prefer less motion.
+    let booted = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { booted = booted || !!sessionStorage.getItem('zw-booted'); } catch { booted = true; }
+    root.dataset.boot = booted ? 'done' : 'run';
   })();
 `;
 
@@ -52,6 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans antialiased">
         <PreferencesProvider>
+          <BootScreen papers={publications().length} albums={getGalleryAlbums().length} />
+          <Cursor />
           <Navigation siteTitle={title} pages={menuPages()} />
           <main className="min-h-screen" style={{ paddingTop: 'var(--nav-height)' }}>{children}</main>
           <Footer lastUpdated={last_updated} />

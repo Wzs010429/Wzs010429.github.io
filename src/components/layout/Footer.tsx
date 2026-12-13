@@ -26,7 +26,7 @@ export default function Footer({ lastUpdated }: { lastUpdated: string }) {
             {messages.footer.lastUpdated}: {resolvedLastUpdated}
           </p>
           <p className="text-xs text-neutral-500 font-mono">
-            极客永不认输 · Still compiling... 🔥
+            {locale === 'zh' ? '极客永不认输 · Still compiling...' : 'Geeks never give up · Still compiling...'} 🔥
           </p>
         </div>
         {showStats && <div className="mt-2 text-center text-xs text-neutral-500">

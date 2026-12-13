@@ -3,6 +3,21 @@ title = "Teaching"
 description = "Guest lectures and courses I have taught or assisted with."
 nav_order = 1
 nav_zh = "教学"
+
+[zh]
+title = "教学"
+description = "我讲授或协助讲授的客座讲座与课程。"
+
+[zh.terms]
+"Guest Lectures" = "客座讲座"
+"Guest Lecture" = "客座讲座"
+"Teaching Assistantships" = "助教经历"
+"Graduate Teaching Assistant" = "研究生助教"
+"Semester 1" = "第一学期"
+"Semester 2" = "第二学期"
+"Topic" = "主题"
+"Undergraduate" = "本科"
+"Postgraduate" = "研究生"
 +++
 
 ## Guest Lectures

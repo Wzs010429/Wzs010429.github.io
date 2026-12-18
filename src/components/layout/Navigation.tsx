@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, MenuButton, MenuItems, MenuItem } from '@headlessui/react';
-import { Languages, Menu as Bars, Moon, Sun, X } from 'lucide-react';
+import { Menu as Bars, Moon, Sun, X } from 'lucide-react';
 import { usePreferences } from '@/lib/preferences';
 import { useMessages } from '@/lib/i18n/useMessages';
 import styles from './Navigation.module.css';
@@ -90,8 +90,12 @@ export default function Navigation({ siteTitle, pages }: NavigationProps) {
           ))}
         </div>
         <div className={styles.actions}>
-          <button className={styles.control} type="button" lang={nextLocale} onClick={() => update({ locale: nextLocale })}>
-            <Languages size={17} /> {zh ? 'English' : '中文'}
+          <button type="button" role="switch" aria-checked={zh} className={styles.lang}
+            aria-label={zh ? '切换到英文' : 'Switch to Chinese'} title={zh ? 'English' : '中文'}
+            onClick={() => update({ locale: nextLocale })}>
+            <span className={styles.thumb} aria-hidden="true" />
+            <span lang="en" aria-hidden="true">EN</span>
+            <span lang="zh" aria-hidden="true">中</span>
           </button>
           <ThemeSwitch />
           <Menu as="div" className={styles.mobile}>

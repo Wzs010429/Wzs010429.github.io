@@ -206,6 +206,7 @@ html { scroll-padding-top: calc(var(--nav-height) + 20px); }
   }
   ::view-transition-old(root) { animation-duration: .18s; }
   ::view-transition-new(root) { animation-duration: .26s; }
+  ::view-transition-group(lang-thumb) { animation-duration: .32s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
   html[data-transition=theme]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
   html[data-transition=theme]::view-transition-new(root) {
     animation: theme-reveal .5s cubic-bezier(.3,0,.22,1) both;

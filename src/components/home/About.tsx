@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Camera, Gamepad2, Heart, Utensils } from 'lucide-react';
 import { useMessages } from '@/lib/i18n/useMessages';
 import { usePreferences } from '@/lib/preferences';
+import Rollout from './rollout/Rollout';
 
 interface AboutProps {
   children: React.ReactNode;
@@ -48,7 +49,7 @@ export default function About({ children, hobbies }: AboutProps) {
         </div>}
         <LikeButton />
       </div>
-      <div className="bio-text">{children}</div>
+      <Rollout><div className="bio-text">{children}</div></Rollout>
     </section>
   );
 }

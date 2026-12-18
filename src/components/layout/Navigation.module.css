@@ -53,6 +53,43 @@
 .control { height: 40px; justify-content: center; gap: 6px; min-width: 40px; border-radius: 8px; color: var(--muted); font-size: 14px; padding: 0 8px; }
 .control:hover, .control[data-open] { color: var(--accent); background: var(--panel); }
 .mobile { position: relative; display: none; }
+
+/* Language switch: a pill track whose thumb sits under the active language. */
+.lang {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 70px;
+  height: 30px;
+  padding: 2px;
+  margin-right: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  font: 600 11.5px/1 var(--font-mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang > span[lang] { position: relative; z-index: 1; display: grid; place-items: center; height: 100%; transition: color .25s; }
+.lang > span[lang=zh] { font: 600 14px/1 var(--font-serif); letter-spacing: 0; }
+.lang[aria-checked=false] > span[lang=en], .lang[aria-checked=true] > span[lang=zh] { color: var(--background); }
+.thumb {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc(50% - 2px);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: transform .3s cubic-bezier(.65, 0, .35, 1);
+}
+.lang[aria-checked=true] .thumb { transform: translateX(100%); }
+/* The locale swap runs inside a view transition, which would only crossfade the thumb.
+   Naming it there lets the browser slide it from its old box to the new one. */
+:global(html[data-transition=locale]) .thumb { view-transition-name: lang-thumb; }
+.lang:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .options {
   position: absolute;
   inset: calc(100% + 8px) 0 auto auto;

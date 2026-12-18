@@ -169,6 +169,7 @@ export default function Rollout({ children }: { children: ReactNode }) {
   const [, setFrame] = useState(0);
   const [running, setRunning] = useState(true);
   const [visible, setVisible] = useState(false);
+  const [booted, setBooted] = useState(false);
   const started = useRef(false);
   localeRef.current = locale;
 
@@ -188,12 +189,22 @@ export default function Rollout({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
 
-  // Start the first time the card is on screen; reduced motion keeps the plain bio.
+  // The boot screen covers the page while <html data-boot="run">; wait until it has gone.
   useEffect(() => {
-    if (!visible || started.current) return;
+    const html = document.documentElement;
+    const check = () => setBooted(html.dataset.boot !== 'run');
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(html, { attributes: true, attributeFilter: ['data-boot'] });
+    return () => observer.disconnect();
+  }, []);
+
+  // Start the first time the card is on screen after boot; reduced motion keeps the plain bio.
+  useEffect(() => {
+    if (!visible || !booted || started.current) return;
     started.current = true;
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) train();
-  }, [visible, train]);
+  }, [visible, booted, train]);
 
   const active = sim.current.phase !== 'done';
   useEffect(() => {

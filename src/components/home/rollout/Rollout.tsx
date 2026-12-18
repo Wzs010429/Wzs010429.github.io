@@ -123,7 +123,7 @@ function step(sim: Sim, locale: Locale) {
       if (--sim.timer > 0) break;
       if (isEval(sim.iter) && mean(sim.rewards) >= CONVERGED_MEAN) {
         sim.phase = 'converged';
-        sim.timer = 30;
+        sim.timer = 11;
       } else {
         startIteration(sim);
       }
@@ -217,6 +217,22 @@ export default function Rollout({ children }: { children: ReactNode }) {
     return () => window.clearInterval(id);
   }, [running, visible, active, redraw]);
 
+  // Hand-off to the bio: the panel fades out, then the card eases from its old height to the bio's.
+  const leaveHeight = useRef(0);
+  useLayoutEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    const phase = sim.current.phase;
+    if (phase === 'converged') {
+      leaveHeight.current = element.offsetHeight;
+    } else if (phase === 'done' && leaveHeight.current) {
+      const from = leaveHeight.current;
+      leaveHeight.current = 0;
+      element.animate([{ height: from + 'px' }, { height: element.offsetHeight + 'px' }],
+        { duration: 520, easing: 'cubic-bezier(.3, 0, .2, 1)' });
+    }
+  });
+
   // Threads: caret → chosen bar → π_θ. Measured after layout and written straight to the paths.
   useLayoutEffect(() => {
     const box = stage.current;
@@ -272,7 +288,7 @@ export default function Rollout({ children }: { children: ReactNode }) {
   const scored = s.phase !== 'sampling';
 
   return (
-    <div ref={root} className={styles.root + (s.phase === 'converged' ? ' ' + styles.flash : '')}>
+    <div ref={root} className={styles.root + (s.phase === 'converged' ? ' ' + styles.leaving : '')}>
       <div className={styles.meta}>
         <span>
           <b>π_θ</b> · {t.iter} {String(s.iter).padStart(2, '0')} · <span className={styles.phase}>{phaseLabel}</span>
@@ -390,7 +406,6 @@ export default function Rollout({ children }: { children: ReactNode }) {
           <Curve history={s.history} />
         </span>
       </div>
-      {s.phase === 'converged' && <div className={styles.stamp}>✓ {t.converged} · iter {s.iter}</div>}
     </div>
   );
 }

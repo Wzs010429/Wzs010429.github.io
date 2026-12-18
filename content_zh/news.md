@@ -4,7 +4,7 @@ description = "全部科研动态。"
 heading = "近期动态"
 +++
 
-- **2026-12** 🎉 我的第一作者论文《Right Identities, Wrong Places》被 ICLR 2027 接收，研究多参考图像生成中的参考寻址问题。 <!-- paper | accepted | ICLR 2027 -->
+- **2026-12** 🎉 我的第一作者论文《Right Identities, Wrong Places: Reference Addressing in Multi-Reference Image Generation》被 ICLR 2027 接收。 <!-- paper | accepted | ICLR 2027 -->
 - **2026-08** 🎉 一篇论文被 EMNLP 2026 接收。 <!-- paper | accepted | EMNLP 2026 -->
 - **2026-07** 🎉 [SDO](https://arxiv.org/abs/2608.13820) 和 [BedaiaTi.ai](https://doi.org/10.1145/3767308.3839027) 两篇论文被 ACM MM 2026 接收。 <!-- paper | accepted | ACM MM 2026 -->
 - **2026-05** 🎉 R-Debater 获得 AAMAS 2026 [最佳论文提名](https://cyprusconferences.org/aamas2026/awards/)。 <!-- award | nominated | AAMAS 2026 -->

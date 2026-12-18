@@ -9,7 +9,8 @@
   abstract = {Multi-reference image generation integrates multiple visual references under textual instructions. When the prompt specifies spatial relations among these references, the model must ensure not only identity fidelity, but also reference addressing: assigning each reference to its designated spatial slot. Existing methods and evaluations, however, largely overlook reference addressing. Through a controlled counterfactual audit, we show that this is a distinct capability gap: models can preserve the requested identities yet fail to execute their prompt-specified reference-to-slot assignment, independent of identity loss, reference count, and physical input-order dependence. We introduce AddrBind, an inference-time executor that aligns an explicit reference-assignment plan with the model's emerging layout and redistributes, rather than amplifies, existing reference-conditioning influence, softly abstaining where the assignment is ambiguous. Across five reference-conditioning configurations and two benchmarks, AddrBind improves slot and exact-assignment accuracy in every configuration, with relative gains of 30.8 and 50.8 on our primary CogCanvas backbone.},
   topic = {vision},
   shortVenue = {ICLR},
-  selected = {false},
+  preview = {addrbind.webp},
+  selected = {true},
   description = {Shows that multi-reference image generators can keep the requested identities yet place them in the wrong spatial slots, and introduces AddrBind, an inference-time executor that improves reference-to-slot assignment without training.}
 }
 
@@ -28,7 +29,7 @@
   doi = {10.1145/3767308.3835571},
   topic = {vision},
   shortVenue = {ACM MM},
-  preview = {sdo.png},
+  preview = {sdo.webp},
   figureSource = {https://arxiv.org/html/2608.13820v1#S3.F2},
   figureLicense = {https://creativecommons.org/licenses/by/4.0/},
   selected = {true},
@@ -47,6 +48,7 @@
   researchArea = {machine-learning},
   topic = {vision},
   shortVenue = {ACM MM},
+  preview = {bedaiati.webp},
   selected = {false}
 }
 
@@ -62,6 +64,7 @@
   researchArea = {machine-learning},
   topic = {agents},
   shortVenue = {AAAI},
+  preview = {cler.webp},
   selected = {false}
 }
 
@@ -78,7 +81,7 @@
   doi = {10.1007/s10462-025-11482-6},
   topic = {vision},
   shortVenue = {Artificial Intelligence Review},
-  preview = {narratology.png},
+  preview = {narratology.webp},
   figureSource = {https://link.springer.com/article/10.1007/s10462-025-11482-6#Fig2},
   figureLicense = {https://creativecommons.org/licenses/by/4.0/},
   selected = {true},
@@ -115,8 +118,8 @@
   abstract = {We present R-Debater, an agentic framework for generating multi-turn debates built on argumentative memory. Grounded in rhetoric and memory studies, the system views debate as a process of recalling and adapting prior arguments to maintain stance consistency, respond to opponents, and support claims with evidence. Specifically, R-Debater integrates a debate knowledge base for retrieving case-like evidence and prior debate moves with a role-based agent that composes coherent utterances across turns. We evaluate on standardized ORCHID debates, constructing a 1,000-item retrieval corpus and a held-out set of 32 debates across seven domains. Two tasks are evaluated: next-utterance generation, assessed by InspireScore (subjective, logical, and factual), and adversarial multi-turn simulations, judged by Debatrix (argument, source, language, and overall). Compared with strong LLM baselines, R-Debater achieves higher single-turn and multi-turn scores. Human evaluation with 20 experienced debaters further confirms its consistency and evidence use, showing that combining retrieval grounding with structured planning yields more faithful, stance-aligned, and coherent debates across turns.},
   topic = {agents},
   shortVenue = {AAMAS},
-  selected = {true},
-  preview = {R-debater.png},
+  selected = {false},
+  preview = {R-debater.webp},
   description = {This article employs a multi-agent simulation approach, combined with relevant theoretical methods from debate, to implement an enhanced debate task, thereby improving the reliability of debate content.}
 }
 
@@ -142,7 +145,7 @@
   topic = {vision},
   shortVenue = {ACM MM Asia},
   selected = {true},
-  preview = {ACMMMASIA2025.png}
+  preview = {ACMMMASIA2025.webp}
 }
 
 @inproceedings{wang2024chatlogic,
@@ -163,7 +166,7 @@
   topic = {agents},
   shortVenue = {IJCNN},
   selected = {false},
-  preview = {chatlogic.png},
+  preview = {chatlogic.webp},
   description = {This paper proposes a bidirectional transformation method that converts natural language inference into logical code to enhance the multi-step reasoning ability of LLM.},
   code = {https://github.com/Strong-AI-Lab/ChatLogic}
 }

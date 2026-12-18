@@ -6,7 +6,7 @@ role_lines = [
   "I study **long-horizon agents**.",
   "How should we **reward progress**?",
 ]
-avatar = "/zhongsheng.jpg"
+avatar = "/zhongsheng.webp"
 favicon = "/fav.png"
 last_updated = "2026-12-13"
 selected_limit = 4

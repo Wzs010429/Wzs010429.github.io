@@ -27,7 +27,7 @@
 - 名字下面的第一行由 `title` 和 `institution` 组成，后续短句写在两份简介的 `role_lines` 里。用 `**文字**` 标出强调部分，设置 `role_lines = []` 可只显示身份。点这行文字可暂停或继续轮播。
 - 新论文追加到 [publications.bib](publications.bib)。带 `selected = {true}` 的条目按年月从新到旧展示在首页，数量由 `bio.md` 中的 `selected_limit` 控制。目前精选 4 篇，桌面端每行 2 篇，手机端每行 1 篇。
 - `topic` 支持 `vision`（图像生成）、`agents`（智能体与推理）、`language`（语言与语音），留空时归入其他研究。`shortVenue = {ACM MM}` 控制卡片上显示的会议或期刊简称。
-- 配图放在 `public/papers/`，在论文中填写 `preview = {filename.png}`。用 `figureSource` 链接原图出处，用 `figureLicense` 链接出版版本的许可说明。展示字段不会写进读者复制的 BibTeX。
+- 配图放在 `public/papers/`，在论文中填写 `preview = {filename.webp}`。用 `figureSource` 链接原图出处，用 `figureLicense` 链接出版版本的许可说明。展示字段不会写进读者复制的 BibTeX。
 - 详情支持 `doi`、`url`、`code`、`abstract`、`description` 和 `video`。`slides` 和 `poster` 可填完整网址或 `public/papers/` 内的文件名。
 - 中英文简历文件分别是 `public/CV_CN.pdf` 和 `public/CV_Eng.pdf`。网页简历正文在 [cv.md](cv.md)。
 

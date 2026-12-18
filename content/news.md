@@ -5,6 +5,7 @@ heading = "Recent Updates"
 rows = 6
 +++
 
+- **2026-12** 🎉 My first-author paper “Right Identities, Wrong Places”, on reference addressing in multi-reference image generation, was accepted at ICLR 2027. <!-- paper | accepted | ICLR 2027 -->
 - **2026-08** 🎉 One of our papers was accepted at EMNLP 2026. <!-- paper | accepted | EMNLP 2026 -->
 - **2026-07** 🎉 Two papers accepted at ACM MM 2026, [SDO](https://arxiv.org/abs/2608.13820) and [BedaiaTi.ai](https://doi.org/10.1145/3767308.3839027). <!-- paper | accepted | ACM MM 2026 -->
 - **2026-05** 🎉 R-Debater was [nominated for Best Paper](https://cyprusconferences.org/aamas2026/awards/) at AAMAS 2026. <!-- award | nominated | AAMAS 2026 -->

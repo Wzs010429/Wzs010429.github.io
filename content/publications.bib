@@ -1,3 +1,18 @@
+@inproceedings{wang2027addrbind,
+  title = {Right Identities, Wrong Places: Reference Addressing in Multi-Reference Image Generation},
+  author = {Wang, Zhongsheng and Liu, Qian and Chen, Yang and Liu, Jiamou},
+  year = {2027},
+  booktitle = {International Conference on Learning Representations},
+  type = {conference},
+  status = {accepted},
+  researchArea = {machine-learning},
+  abstract = {Multi-reference image generation integrates multiple visual references under textual instructions. When the prompt specifies spatial relations among these references, the model must ensure not only identity fidelity, but also reference addressing: assigning each reference to its designated spatial slot. Existing methods and evaluations, however, largely overlook reference addressing. Through a controlled counterfactual audit, we show that this is a distinct capability gap: models can preserve the requested identities yet fail to execute their prompt-specified reference-to-slot assignment, independent of identity loss, reference count, and physical input-order dependence. We introduce AddrBind, an inference-time executor that aligns an explicit reference-assignment plan with the model's emerging layout and redistributes, rather than amplifies, existing reference-conditioning influence, softly abstaining where the assignment is ambiguous. Across five reference-conditioning configurations and two benchmarks, AddrBind improves slot and exact-assignment accuracy in every configuration, with relative gains of 30.8 and 50.8 on our primary CogCanvas backbone.},
+  topic = {vision},
+  shortVenue = {ICLR},
+  selected = {false},
+  description = {Shows that multi-reference image generators can keep the requested identities yet place them in the wrong spatial slots, and introduces AddrBind, an inference-time executor that improves reference-to-slot assignment without training.}
+}
+
 @inproceedings{wang2026sdo,
   title = {SDO: Subspace Deconflicting Operator for Multi-Adapter Composition},
   author = {Wang, Zhongsheng and Lin, Zhedong and Liu, Qian and Zhang, Xinyu and Liu, Jiamou},

@@ -8,7 +8,7 @@ role_lines = [
 ]
 avatar = "/zhongsheng.webp"
 favicon = "/fav.png"
-last_updated = "2026-12-13"
+last_updated = "2026-12-21"
 selected_limit = 4
 description = "Zhongsheng Wang, PhD candidate at the University of Auckland. Research on reward design for reinforcement learning in long-horizon agents."
 

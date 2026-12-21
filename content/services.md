@@ -19,11 +19,11 @@ description = "学术审稿服务。"
 
 ### Conference Reviewer
 
-**2024-2026**
+**2025-2027**
 
-- 2026: ACM MM; ICONIP; ACL Rolling Review (January, May, October); AAAI; AAMAS; ICLR
 - 2025: AAAI; ACM MM; COLM; IJCNN; ICONIP; ACL Rolling Review (May, July, October)
-- 2024: IJCNN; ICONIP
+- 2026: ACM MM; ICONIP; ACL Rolling Review (January, May, October); AAAI; AAMAS; ICLR
+- 2027: CVPR
 
 ### Journal Reviewer
 
